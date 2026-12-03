@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speaking Wheel – Student B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1f3b; --paper:#ffffff; --soft:#f1f3fb;
+  --a1:#e8435f; --a2:#5ee0c8;
+  --head:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--soft);
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);-webkit-tap-highlight-color:transparent}
+header{background:var(--a1);color:#fff;padding:14px 18px 18px;border-radius:0 0 28px 28px;text-align:center}
+header .who{font-family:var(--head);font-weight:700;font-size:2rem;line-height:1.1;margin:0}
+header .sub{margin:4px 0 0;font-weight:700;opacity:.92;font-size:.98rem}
+main{max-width:520px;margin:0 auto;padding:16px 16px 120px}
+.count{text-align:center;font-weight:800;font-size:1.05rem;margin:4px 0 10px}
+.count b{color:var(--a1);font-size:1.3rem}
+.wheelwrap{position:relative;width:min(88vw,400px);aspect-ratio:1;margin:0 auto}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;
+  border-left:18px solid transparent;border-right:18px solid transparent;border-top:30px solid var(--ink);z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+canvas{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 10px 30px rgba(27,31,59,.18)}
+.hub{position:absolute;inset:0;margin:auto;width:24%;height:24%;border-radius:50%;background:#fff;border:6px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;font-size:1.05rem;z-index:2}
+.btn{font-family:var(--head);font-weight:700;border:0;border-radius:999px;cursor:pointer;font-size:1.25rem;padding:14px 26px}
+.btn:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.spin{display:block;margin:18px auto 0;background:var(--a2);color:var(--ink);font-size:1.6rem;padding:16px 56px;box-shadow:0 6px 0 rgba(27,31,59,.25)}
+.spin:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(27,31,59,.25)}
+.spin:disabled{opacity:.5}
+.row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.ghost{background:#fff;color:var(--ink);font-size:1rem;padding:10px 18px;border:2px solid var(--ink)}
+.how{background:#fff;border-radius:18px;padding:14px 16px;margin-top:18px;font-size:.98rem;line-height:1.45}
+.how h2{font-family:var(--head);font-size:1.15rem;margin:0 0 6px}
+.how ol{margin:0;padding-left:20px}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(27,31,59,.55);display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}
+.ov.show{display:flex}
+.card{background:#fff;width:100%;max-width:520px;border-radius:26px;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0));
+  max-height:88vh;overflow:auto;animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+.tag{display:inline-block;background:var(--soft);border-radius:999px;padding:4px 12px;font-weight:800;font-size:.9rem;color:var(--a1)}
+.q{font-family:var(--head);font-weight:600;font-size:1.6rem;line-height:1.25;margin:12px 0 10px}
+.fu{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:1rem;line-height:1.4}
+.fu b{color:var(--a1)}
+.timer{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 4px}
+.time{font-family:var(--head);font-weight:700;font-size:1.7rem;min-width:84px;text-align:center}
+.time.end{color:#d62839}
+.done{display:block;width:100%;margin-top:12px;background:var(--a1);color:#fff}
+.phr h3{font-family:var(--head);margin:14px 0 4px;font-size:1.1rem;color:var(--a1)}
+.phr p{margin:0;line-height:1.5}
+.finish{text-align:center;font-family:var(--head);font-size:1.4rem;margin:14px 0}
+.fab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0));z-index:5;background:var(--ink);color:#fff;font-size:1rem;padding:12px 18px}
+</style>
+</head>
+<body>
+<header>
+  <p class="who">Student B</p>
+  <p class="sub">Speaking Wheel · Headway Pre-Intermediate · Units 1–8</p>
+</header>
+<main>
+  <p class="count" id="count"></p>
+  <div class="wheelwrap">
+    <div class="pointer" aria-hidden="true"></div>
+    <canvas id="wheel" width="800" height="800" aria-label="Spinning wheel with question numbers"></canvas>
+    <div class="hub" id="hub">SPIN</div>
+  </div>
+  <button class="btn spin" id="spin">SPIN</button>
+  <div class="row"><button class="btn ghost" id="reset">Reset wheel</button></div>
+  <section class="how">
+    <h2>How to play</h2>
+    <ol>
+      <li>Spin and read the question aloud to your partner.</li>
+      <li>Your partner answers with full sentences and gives details.</li>
+      <li>Ask the follow-up question, then one more of your own.</li>
+      <li>Tap <b>Done – next turn</b>. Now your partner spins.</li>
+    </ol>
+  </section>
+</main>
+<button class="btn fab" id="phrasesBtn">Useful phrases</button>
+
+<div class="ov" id="qov" role="dialog" aria-modal="true" aria-labelledby="qtext">
+  <div class="card">
+    <span class="tag" id="qtag"></span>
+    <p class="q" id="qtext"></p>
+    <div class="fu" id="qfu"></div>
+    <div class="timer">
+      <button class="btn ghost" id="tbtn">Start 1:30 timer</button>
+      <span class="time" id="ttime">1:30</span>
+    </div>
+    <button class="btn done" id="done">Done – next turn</button>
+  </div>
+</div>
+
+<div class="ov" id="pov" role="dialog" aria-modal="true" aria-label="Useful phrases">
+  <div class="card phr">
+    <h3>Thinking time</h3><p>Let me think… · That's a good question. · Well, …</p>
+    <h3>Giving your opinion</h3><p>I think… · In my opinion, … · For me, … · I'm not sure, but…</p>
+    <h3>Adding details</h3><p>For example, … · Also, … · because… · so… · The best thing is…</p>
+    <h3>Follow-up questions</h3><p>Why? · Really? Tell me more! · What happened next? · How did you feel? · What about you?</p>
+    <h3>When you don't understand</h3><p>Sorry, can you say that again? · What does ___ mean? · Can you speak more slowly, please?</p>
+    <button class="btn done" id="pclose">Close</button>
+  </div>
+</div>
+
+<script>
+const QS = [{"u": "Unit 1", "q": "What's something you're crazy about, and what's something you're not interested in at all?", "f": "When did you start liking it?"}, {"u": "Unit 2", "q": "Have you got any brothers, sisters or cousins? What are they like?", "f": "Do you get on well with them? Why / why not?"}, {"u": "Unit 2", "q": "What do you usually do on Friday nights? What are you doing this Friday?", "f": "Do you prefer staying in or going out?"}, {"u": "Unit 3", "q": "Tell me about a funny or embarrassing thing that happened to you. What were you doing at the time?", "f": "What did the other people do?"}, {"u": "Unit 3", "q": "What's the most important date in your year? What do you usually do on that day?", "f": "What did you do on that day last year?"}, {"u": "Unit 4", "q": "What's your favourite dish? Is there anything you really don't like eating?", "f": "Can you cook it? What's in it?"}, {"u": "Unit 4", "q": "Imagine you're inviting some friends for dinner. What are you going to cook, and how much food do you need?", "f": "Is there anybody who can't eat something?"}, {"u": "Unit 5", "q": "What are you doing this weekend? Have you got any plans?", "f": "Who are you going with?"}, {"u": "Unit 5", "q": "What do you want to be in the future? What do you enjoy doing now that can help you?", "f": "Is there anything you hope to learn before then?"}, {"u": "Unit 6", "q": "What's the most exciting thing you've ever done? When did you do it?", "f": "Would you like to do it again?"}, {"u": "Unit 6", "q": "What do you know about your grandparents' lives when they were young?", "f": "Has your family always lived in the same city?"}, {"u": "Unit 7", "q": "Who's the funniest person in your family? Are they funnier than you?", "f": "Who's the most serious person?"}, {"u": "Unit 7", "q": "What are the best things in life that don't cost any money?", "f": "Which one is the most important for you?"}, {"u": "Unit 8", "q": "What should people do to stay healthy? What do you do?", "f": "What shouldn't people do?"}, {"u": "Unit 8", "q": "What are the rules at your school? What do you have to do, and what mustn't you do?", "f": "Which rule would you change? Why?"}];
+const KEY = "preintWheelB_v1";
+const COLS = ["#ff8fa2", "#5ee0c8", "#ffd23f", "#ffc2cc", "#a6f0e2", "#ffe48a"];
+const cv = document.getElementById('wheel'), ctx = cv.getContext('2d');
+let used = [];
+try { used = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { used = []; }
+used = used.filter(i => Number.isInteger(i) && i >= 0 && i < QS.length);
+let angle = 0, spinning = false, current = null;
+
+function remaining(){ return QS.map((_,i)=>i).filter(i=>!used.includes(i)); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(used)); }catch(e){} }
+
+function draw(){
+  const rem = remaining(), n = rem.length, W = cv.width, r = W/2;
+  ctx.clearRect(0,0,W,W);
+  ctx.save(); ctx.translate(r,r); ctx.rotate(angle);
+  if(n === 0){
+    ctx.fillStyle = '#e4e7f2'; ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.fill();
+  }
+  const seg = Math.PI*2/Math.max(n,1);
+  rem.forEach((qi,k)=>{
+    const a0 = -Math.PI/2 + k*seg;
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,r-4,a0,a0+seg); ctx.closePath();
+    ctx.fillStyle = COLS[k % COLS.length]; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+    ctx.save(); ctx.rotate(a0+seg/2);
+    ctx.fillStyle = '#1b1f3b'; ctx.font = '700 ' + (n>10?44:54) + 'px Fredoka, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(qi+1), r*0.74, 0);
+    ctx.restore();
+  });
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(r,r,r-3,0,Math.PI*2); ctx.lineWidth=6; ctx.strokeStyle='#1b1f3b'; ctx.stroke();
+}
+
+function updateCount(){
+  const n = remaining().length;
+  document.getElementById('count').innerHTML = n ? '<b>' + n + '</b> of ' + QS.length + ' questions left'
+    : 'All ' + QS.length + ' questions done – great work!';
+  document.getElementById('spin').disabled = n === 0;
+}
+
+function spin(){
+  if(spinning) return;
+  const rem = remaining(); if(!rem.length) return;
+  spinning = true; document.getElementById('spin').disabled = true;
+  const n = rem.length, seg = Math.PI*2/n, k = Math.floor(Math.random()*n);
+  // land the middle of segment k under the top pointer (plus a small random offset)
+  const jitter = (Math.random()-0.5)*seg*0.6;
+  const target = -(k*seg + seg/2) + jitter;
+  const TAU = Math.PI*2;
+  const delta = (((target - angle) % TAU) + TAU) % TAU;
+  const end = angle + TAU*6 + delta;
+  const start = angle, dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 300 : 4200, t0 = performance.now();
+  function step(t){
+    const p = Math.min(1,(t-t0)/dur), e = 1 - Math.pow(1-p,4);
+    angle = start + (end-start)*e; draw();
+    if(p<1) requestAnimationFrame(step);
+    else { angle = end % (Math.PI*2); spinning = false; show(rem[k]); }
+  }
+  requestAnimationFrame(step);
+}
+
+let tInt = null, tLeft = 90;
+function fmt(s){ return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+function stopTimer(){ clearInterval(tInt); tInt = null; tLeft = 90; const el=document.getElementById('ttime'); el.textContent='1:30'; el.classList.remove('end'); document.getElementById('tbtn').textContent='Start 1:30 timer'; }
+document.getElementById('tbtn').onclick = () => {
+  if(tInt){ stopTimer(); return; }
+  document.getElementById('tbtn').textContent = 'Stop timer';
+  tInt = setInterval(()=>{ tLeft--; const el=document.getElementById('ttime'); el.textContent = fmt(Math.max(tLeft,0));
+    if(tLeft<=0){ el.textContent="Time's up!"; el.classList.add('end'); clearInterval(tInt); tInt=null; document.getElementById('tbtn').textContent='Restart timer'; tLeft=90; } },1000);
+};
+
+function show(qi){
+  current = qi; const q = QS[qi];
+  document.getElementById('qtag').textContent = 'Question ' + (qi+1) + ' · ' + q.u;
+  document.getElementById('qtext').textContent = q.q;
+  document.getElementById('qfu').innerHTML = '<b>Follow-up:</b> ' + q.f;
+  stopTimer();
+  document.getElementById('qov').classList.add('show');
+  document.getElementById('done').focus();
+}
+document.getElementById('done').onclick = () => {
+  if(current !== null && !used.includes(current)){ used.push(current); save(); }
+  current = null; stopTimer();
+  document.getElementById('qov').classList.remove('show');
+  draw(); updateCount();
+};
+document.getElementById('spin').onclick = spin;
+document.getElementById('hub').onclick = spin;
+document.getElementById('reset').onclick = () => {
+  if(confirm('Put all ' + QS.length + ' questions back on the wheel?')){ used = []; save(); angle = 0; draw(); updateCount(); }
+};
+document.getElementById('phrasesBtn').onclick = () => document.getElementById('pov').classList.add('show');
+document.getElementById('pclose').onclick = () => document.getElementById('pov').classList.remove('show');
+document.getElementById('pov').onclick = e => { if(e.target.id==='pov') e.currentTarget.classList.remove('show'); };
+
+document.fonts && document.fonts.ready.then(draw);
+draw(); updateCount();
+</script>
+</body>
+</html>
