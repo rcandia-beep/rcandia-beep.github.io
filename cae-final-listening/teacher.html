@@ -71,10 +71,10 @@ header p{margin:4px 0 0;opacity:.85}
 <script>
 "use strict";
 {
-const PARTS=[{id:1,t:"Part 1 · Multiple choice",u:"Unit 1 · Three extracts",q:"Questions 1–6",f:"audio/part1.mp3"},
- {id:2,t:"Part 2 · Sentence completion",u:"Unit 2 · City history tour",q:"Questions 7–14",f:"audio/part2.mp3"},
- {id:3,t:"Part 3 · Multiple choice",u:"Unit 5 · Pen friends interview",q:"Questions 15–20",f:"audio/part3.mp3"},
- {id:4,t:"Part 4 · Multiple matching",u:"Unit 6 · Five speakers",q:"Questions 21–30",f:"audio/part4.mp3"}];
+const PARTS=[{id:1,t:"Part 1 · Multiple choice",u:"Unit 1 · Three extracts",q:"Questions 1–6",f:"audio/part1.mp3?v=3"},
+ {id:2,t:"Part 2 · Sentence completion",u:"Unit 2 · City history tour",q:"Questions 7–14",f:"audio/part2.mp3?v=3"},
+ {id:3,t:"Part 3 · Multiple choice",u:"Unit 5 · Pen friends interview",q:"Questions 15–20",f:"audio/part3.mp3?v=3"},
+ {id:4,t:"Part 4 · Multiple matching",u:"Unit 6 · Five speakers",q:"Questions 21–30",f:"audio/part4.mp3?v=3"}];
 const PAUSE=10;
 const au=document.getElementById('au');
 const $=id=>document.getElementById(id);
@@ -89,7 +89,8 @@ PARTS.forEach(p=>{state[p.id]=0;$('pb'+p.id).onclick=()=>startPart(p.id);});
 async function loadOne(p){
  const lb=$('lb'+p.id),ls=$('ls'+p.id);
  try{
-  const r=await fetch(p.f,{cache:'force-cache'});
+  let r=await fetch(p.f,{cache:'no-cache'});
+  if(!r.ok){await new Promise(z=>setTimeout(z,1500));r=await fetch(p.f+'&r='+Date.now(),{cache:'no-store'});}
   if(!r.ok)throw new Error('HTTP '+r.status);
   const total=+r.headers.get('Content-Length')||0;
   let got=0;const chunks=[];
