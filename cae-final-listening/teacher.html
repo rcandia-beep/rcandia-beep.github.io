@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Player · C1 Listening Final Challenge</title>
+<style>
+:root{--deep:#0f3d55;--pri:#0f7c86;--hot:#ff6b4a;--ok:#12a36b;--bad:#e0344b;--line:#d6ebe9}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0b2a3b;color:#fff;line-height:1.45}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:14px 18px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+header{padding:18px 24px;background:linear-gradient(90deg,#0f3d55,#0f7c86)}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;opacity:.85}
+.wrap{max-width:1100px;margin:0 auto;padding:18px}
+#loadBox{background:#123b52;border-radius:16px;padding:14px 18px;margin-bottom:16px}
+.lrow{display:flex;align-items:center;gap:12px;margin:6px 0}
+.lrow .nm{width:190px;font-weight:700}
+.lbar{flex:1;height:12px;background:#0b2a3b;border-radius:99px;overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:#5fd3c9;transition:width .2s}
+.lst{width:120px;text-align:right;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.pc{background:#fff;color:#14263a;border-radius:18px;padding:16px;border:4px solid transparent}
+.pc.on{border-color:var(--hot)}
+.pc.done{opacity:.7}
+.pc h2{margin:0;font-size:20px;color:var(--deep)}
+.pc .u{font-size:13px;font-weight:700;color:#b2341a}
+.pc .st{margin:8px 0 12px;font-weight:700;min-height:24px}
+.pc button{width:100%;background:var(--pri);color:#fff;font-size:18px}
+#stage{margin-top:18px;background:#fff;color:#14263a;border-radius:22px;padding:22px;text-align:center}
+#stage .big{font-size:clamp(28px,5vw,54px);font-weight:900;color:var(--deep);line-height:1.1}
+#stage .lis{font-size:clamp(20px,3vw,32px);font-weight:800;color:var(--hot);margin:6px 0}
+#count{font-size:clamp(40px,9vw,110px);font-weight:900;color:var(--pri)}
+.tbar{height:18px;background:#e3eef0;border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.tbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0f7c86,#5fd3c9)}
+.times{display:flex;justify-content:space-between;font-weight:700;color:#5a6878}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.ctrls button{background:#dff3f1;color:var(--deep);font-size:17px}
+.ctrls .main{background:var(--hot);color:#fff}
+.msg{margin-top:10px;font-weight:700}
+.err{color:var(--bad)}
+.note{opacity:.8;font-size:14px;margin-top:14px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>🎧 Teacher Player · C1 Advanced Listening</h1><p>End-of-year Challenge · Ready for C1 Advanced Units 1, 2, 5 and 6 · each part plays twice automatically</p></header>
+<div class="wrap">
+ <div id="loadBox"><b>Loading the recordings onto this computer…</b> <span id="loadMsg"></span><div id="lrows"></div>
+  <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"><button id="testBtn" style="background:#5fd3c9;color:#0b2a3b">🔊 Test sound (3 s)</button><button id="reloadBtn" style="background:#ffd166;color:#0b2a3b" class="hidden">↻ Try loading again</button></div></div>
+ <div class="grid" id="grid"></div>
+ <div id="stage">
+  <div class="big" id="sTitle">Choose a part to begin</div>
+  <div class="lis" id="sLis">Each part is played twice, with a 10-second pause in between.</div>
+  <div id="count"></div>
+  <div class="tbar"><i id="tfill"></i></div>
+  <div class="times"><span id="tcur">0:00</span><span id="tdur">0:00</span></div>
+  <div class="ctrls">
+   <button class="main" id="pauseBtn" disabled>⏸ Pause</button>
+   <button id="backBtn" disabled>⏪ 10 s</button>
+   <button id="restartBtn" disabled>↺ Restart this listening</button>
+   <button id="secondBtn" disabled>⏭ Go to 2nd listening</button>
+   <button id="stopBtn" disabled>⏹ Stop</button>
+  </div>
+  <div class="msg" id="msg"></div>
+ </div>
+ <p class="note">Tip: open this page before class so the four recordings load completely. Keys: <b>Space</b> = pause/resume, <b>←</b> = back 10 s.</p>
+</div>
+<audio id="au" preload="auto"></audio>
+<script>
+"use strict";
+{
+const PARTS=[{id:1,t:"Part 1 · Multiple choice",u:"Unit 1 · Three extracts",q:"Questions 1–6",f:"audio/part1.mp3"},
+ {id:2,t:"Part 2 · Sentence completion",u:"Unit 2 · City history tour",q:"Questions 7–14",f:"audio/part2.mp3"},
+ {id:3,t:"Part 3 · Multiple choice",u:"Unit 5 · Pen friends interview",q:"Questions 15–20",f:"audio/part3.mp3"},
+ {id:4,t:"Part 4 · Multiple matching",u:"Unit 6 · Five speakers",q:"Questions 21–30",f:"audio/part4.mp3"}];
+const PAUSE=10;
+const au=document.getElementById('au');
+const $=id=>document.getElementById(id);
+const src={},state={};
+let cur=null,round=0,cdTimer=null,wake=null;
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+
+$('lrows').innerHTML=PARTS.map(p=>`<div class="lrow"><span class="nm">${p.t.split(' · ')[0]}</span><div class="lbar"><i id="lb${p.id}"></i></div><span class="lst" id="ls${p.id}">waiting…</span></div>`).join('');
+$('grid').innerHTML=PARTS.map(p=>`<div class="pc" id="pc${p.id}"><div class="u">${p.u}</div><h2>${p.t}</h2><div>${p.q}</div><div class="st" id="st${p.id}">Not played yet</div><button id="pb${p.id}">▶ Play (twice)</button></div>`).join('');
+PARTS.forEach(p=>{state[p.id]=0;$('pb'+p.id).onclick=()=>startPart(p.id);});
+
+async function loadOne(p){
+ const lb=$('lb'+p.id),ls=$('ls'+p.id);
+ try{
+  const r=await fetch(p.f,{cache:'force-cache'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const total=+r.headers.get('Content-Length')||0;
+  let got=0;const chunks=[];
+  if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;lb.style.width=(total?Math.min(100,got/total*100):50)+'%';ls.textContent=(got/1048576).toFixed(1)+' MB';}}
+  else{chunks.push(new Uint8Array(await r.arrayBuffer()));}
+  const blob=new Blob(chunks,{type:'audio/mpeg'});
+  if(blob.size<100000)throw new Error('file too small');
+  src[p.id]=URL.createObjectURL(blob);lb.style.width='100%';ls.textContent='✅ ready';return true;
+ }catch(e){src[p.id]=p.f;ls.textContent='⚠ streaming';ls.title=String(e);return false;}
+}
+async function loadAll(){$('reloadBtn').classList.add('hidden');$('loadMsg').textContent='';
+ const res=await Promise.all(PARTS.map(loadOne));
+ if(res.every(Boolean)){$('loadMsg').textContent='– all four recordings are ready ✅';}
+ else{$('loadMsg').innerHTML='<span style="color:#ffd166">– some recordings will stream from the internet (check the connection)</span>';$('reloadBtn').classList.remove('hidden');}}
+$('reloadBtn').onclick=loadAll;
+loadAll();
+
+function setMsg(t,err){$('msg').textContent=t||'';$('msg').className='msg'+(err?' err':'');}
+function ctrls(on){['pauseBtn','backBtn','restartBtn','secondBtn','stopBtn'].forEach(b=>$(b).disabled=!on);}
+function clearCd(){clearInterval(cdTimer);cdTimer=null;$('count').textContent='';}
+async function wakeOn(){try{if('wakeLock' in navigator)wake=await navigator.wakeLock.request('screen');}catch(e){}}
+
+function startPart(id){clearCd();cur=PARTS.find(p=>p.id===id);round=1;
+ PARTS.forEach(p=>$('pc'+p.id).classList.toggle('on',p.id===id));
+ $('sTitle').textContent=cur.t+' · '+cur.q;state[id]=1;$('st'+id).textContent='▶ 1st listening';wakeOn();playRound();}
+function playRound(){clearCd();$('sLis').textContent=round===1?'1st listening':'2nd listening';
+ if(au.src!==src[cur.id]){au.src=src[cur.id];au.load();}
+ au.currentTime=0;ctrls(true);$('pauseBtn').textContent='⏸ Pause';$('secondBtn').disabled=round===2;
+ const pr=au.play();if(pr&&pr.catch)pr.catch(e=>{setMsg('The browser blocked playback – press ▶ Resume.',true);$('pauseBtn').textContent='▶ Resume';});
+ setMsg('');}
+au.addEventListener('timeupdate',()=>{$('tcur').textContent=fmt(au.currentTime);$('tdur').textContent=fmt(au.duration);$('tfill').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';});
+au.addEventListener('waiting',()=>setMsg('Buffering…'));
+au.addEventListener('playing',()=>setMsg(''));
+au.addEventListener('error',()=>{if(!cur)return;
+ if(String(src[cur.id]).startsWith('blob:')){setMsg('Retrying the recording from the internet…',true);src[cur.id]=cur.f;au.src=cur.f;au.load();au.play().catch(()=>setMsg('Playback failed – check the internet connection and press ↺ Restart.',true));}
+ else setMsg('Playback failed – check the internet connection and press ↺ Restart.',true);});
+au.addEventListener('ended',()=>{if(!cur)return;
+ if(round===1){round=2;state[cur.id]=2;$('st'+cur.id).textContent='⏳ pause before 2nd listening';$('sLis').textContent='Second listening starts in…';let n=PAUSE;$('count').textContent=n;
+  cdTimer=setInterval(()=>{n--;if(n<=0){clearCd();$('st'+cur.id).textContent='▶ 2nd listening';playRound();}else $('count').textContent=n;},1000);}
+ else{state[cur.id]=3;$('st'+cur.id).textContent='✅ Played twice';$('pc'+cur.id).classList.add('done');$('pc'+cur.id).classList.remove('on');$('pb'+cur.id).textContent='↻ Play again (twice)';
+  $('sLis').textContent='✅ That is the end of '+cur.t.split(' · ')[0]+'.';ctrls(false);const nx=PARTS.find(p=>p.id===cur.id+1);setMsg(nx?'Give students a moment, then press ▶ for '+nx.t.split(' · ')[0]+'.':'That is the end of the Listening test. Students can now press 🏁 Finish.');cur=null;}});
+$('pauseBtn').onclick=()=>{if(cdTimer){clearCd();round=2;playRound();return;}if(au.paused){au.play().catch(()=>setMsg('Playback failed – press ↺ Restart.',true));$('pauseBtn').textContent='⏸ Pause';}else{au.pause();$('pauseBtn').textContent='▶ Resume';}};
+$('backBtn').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-10);};
+$('restartBtn').onclick=()=>{if(cur)playRound();};
+$('secondBtn').onclick=()=>{if(!cur)return;au.pause();round=2;state[cur.id]=2;$('st'+cur.id).textContent='▶ 2nd listening';playRound();};
+$('stopBtn').onclick=()=>{au.pause();clearCd();if(cur){$('st'+cur.id).textContent='⏹ Stopped';$('pc'+cur.id).classList.remove('on');}cur=null;ctrls(false);$('sTitle').textContent='Choose a part to begin';$('sLis').textContent='';setMsg('');};
+$('testBtn').onclick=()=>{if(cur&&!au.paused)return;const t=new Audio(src[1]||PARTS[0].f);t.play().then(()=>{$('loadMsg').textContent='– 🔊 playing a 3-second test…';setTimeout(()=>{t.pause();$('loadMsg').textContent='';},3000);}).catch(()=>{$('loadMsg').innerHTML='<span style="color:#ffd166">– sound test failed: check the volume and that the page has loaded.</span>';});};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.code==='Space'&&!$('pauseBtn').disabled){e.preventDefault();$('pauseBtn').click();}if(e.code==='ArrowLeft'&&!$('backBtn').disabled)$('backBtn').click();});
+window.__player={PARTS,src,state};
+}
+</script>
+</body>
+</html>

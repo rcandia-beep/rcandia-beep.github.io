@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5c63">
+<title>C1 Advanced · Listening · Final Challenge</title>
+<style>
+:root{--ink:#14263a;--muted:#5a6878;--bg:#eef7f6;--card:#fff;--pri:#0f7c86;--pri2:#ff6b4a;--deep:#0f3d55;--ok:#12a36b;--bad:#e0344b;--warn:#f5a524;--line:#d6ebe9}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:700;touch-action:manipulation}
+.hidden{display:none!important}
+#top{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#0f3d55,#0f7c86);color:#fff;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));box-shadow:0 3px 12px rgba(0,0,0,.18)}
+#top .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#top .ttl{font-weight:800;font-size:14px;flex:1;min-width:120px;line-height:1.15}
+#top .ttl small{display:block;font-weight:500;opacity:.85;font-size:12px}
+.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 9px;font-weight:700;font-size:13px;white-space:nowrap}
+.tbtn{background:#fff;color:#0f3d55;padding:7px 10px;font-size:13px;border-radius:10px;flex:1 1 auto}
+#teachBtn{flex:0 0 auto}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 2px;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:rgba(255,255,255,.14);color:#fff;padding:6px 10px;border-radius:10px;font-size:14px}
+.tab.on{background:#fff;color:#0f3d55}
+.tab .dot{display:inline-block;min-width:22px;margin-left:6px;font-size:11px;background:rgba(0,0,0,.18);border-radius:8px;padding:1px 5px}
+.tab.on .dot{background:#dff3f1}
+.tab.done .dot{background:var(--ok);color:#fff}
+main{max-width:860px;margin:0 auto;padding:14px 12px 140px}
+.card{background:var(--card);border-radius:18px;padding:18px 16px;margin:0 0 16px;box-shadow:0 4px 18px rgba(15,61,85,.08);border:1px solid var(--line)}
+h1{font-size:24px;margin:.2em 0 .4em;line-height:1.2}
+h2{font-size:20px;margin:.1em 0 .5em;color:var(--deep)}
+h3{font-size:17px;margin:.2em 0 .5em;color:var(--deep)}
+.badge{display:inline-block;background:#ffe3dc;color:#b2341a;font-weight:800;border-radius:8px;padding:2px 8px;font-size:12px}
+.instr{background:#e3f4f2;border-left:5px solid var(--pri);padding:10px 12px;border-radius:10px;font-size:15px}
+.ear{display:flex;gap:10px;align-items:center;background:#fff4de;border:1px dashed #e8b54a;border-radius:12px;padding:8px 12px;margin-top:10px;font-size:14px}
+.gapnum{display:inline-block;background:var(--pri);color:#fff;font-weight:800;border-radius:6px;padding:0 7px;font-size:13px;margin-right:4px}
+.q{border-top:1px dashed var(--line);padding:12px 0}
+.q:first-of-type{border-top:0}
+.qt{font-weight:700;margin-bottom:8px}
+.grp{background:#f4fbfa;border-radius:12px;padding:8px 12px;margin:14px 0 4px;font-weight:700;color:var(--deep)}
+.grp i{font-weight:500;color:var(--muted)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);border-radius:12px;margin:6px 0;background:#fff;cursor:pointer}
+.opt input{margin-top:4px;transform:scale(1.25)}
+.opt.sel{border-color:var(--pri);background:#eaf7f6}
+.sent{padding:12px 0;border-top:1px dashed var(--line)}
+.gin{border:2px solid #9fd3cf;border-radius:8px;padding:7px 8px;width:100%;max-width:340px;background:#fbfffe;text-transform:uppercase;font-weight:700;color:#0f3d55;font-size:16px;margin:4px 0}
+.gin:focus{outline:3px solid #ffb199;border-color:var(--pri2)}
+.filled{background:#eafaf2!important;border-color:#55c79a!important}
+.optlist{display:grid;grid-template-columns:1fr;gap:4px;background:#f4fbfa;border-radius:12px;padding:10px 12px;margin:8px 0 6px;font-size:15px}
+.optlist b{display:inline-block;width:24px;color:var(--pri2)}
+.letters{display:flex;flex-wrap:nowrap;gap:5px;margin-top:6px}
+.chosen{font-size:14px;color:#0f7c86;font-weight:700;min-height:20px;margin-top:4px}
+.lb{min-width:36px;height:40px;padding:0;flex:1 1 0;max-width:52px;background:#e3f4f2;color:#0f3d55;border:2px solid #bfe3df}
+.lb.sel{background:var(--pri);color:#fff;border-color:var(--pri)}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:8px}
+.btn{background:var(--pri);color:#fff}
+.btn.sec2{background:#dff3f1;color:#0f3d55}
+.btn.hot{background:linear-gradient(90deg,#ff6b4a,#ff3d77);color:#fff}
+.btn.big{font-size:18px;padding:14px 18px;width:100%}
+label.f{display:block;font-weight:700;margin:10px 0 4px}
+.tin{width:100%;border:2px solid #b5ddd9;border-radius:12px;padding:12px;font-size:17px}
+ul.tight{margin:6px 0;padding-left:20px}
+.pbar{height:12px;border-radius:999px;background:#eee;overflow:hidden;margin:6px 0}
+.pbar i{display:block;height:100%;border-radius:999px}
+.band{display:inline-block;border-radius:8px;padding:2px 8px;font-weight:800;font-size:13px}
+.b-c2{background:#d7f5e8;color:#0b6b45}.b-c1{background:#dff2ff;color:#0b4f80}.b-b2{background:#fff1cf;color:#7a5200}.b-b1{background:#ffe0e4;color:#8f1427}
+.pos{color:var(--ok);font-weight:700}.neg{color:var(--bad);font-weight:700}
+.big-score{font-size:42px;font-weight:900;color:var(--deep);line-height:1}
+#modal{position:fixed;inset:0;background:rgba(10,30,45,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+#modal .box{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:18px;max-height:88vh;overflow:auto}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:#14263a;color:#fff;padding:10px 16px;border-radius:12px;z-index:70;font-weight:700;max-width:80vw;text-align:center}
+#printArea{display:none}
+@media (min-width:700px){body{font-size:17px}.optlist{grid-template-columns:1fr 1fr}}
+@media print{
+ body{background:#fff}
+ #top,main,#modal,#toast{display:none!important}
+ #printArea{display:block!important;font-size:12px;color:#000}
+ #printArea h1{font-size:20px}
+ #printArea .pp{border:1px solid #bbb;border-radius:8px;padding:8px;margin:8px 0;page-break-inside:avoid}
+ #printArea table{border-collapse:collapse;width:100%}
+ #printArea td,#printArea th{border:1px solid #bbb;padding:3px 5px;text-align:left;font-size:11px}
+ .red{color:#d00000!important;font-weight:700}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header id="top" class="hidden">
+ <div class="row">
+  <div class="ttl">C1 Advanced · Listening<small id="who"></small></div>
+  <span class="chip" id="prog">0/30</span>
+ </div>
+ <div class="row" style="margin-top:6px;flex-wrap:nowrap;gap:6px">
+  <button class="tbtn" id="repBtn">📄 Report</button>
+  <button class="tbtn" id="finBtn">🏁 Finish</button>
+  <button class="tbtn" id="teachBtn" aria-label="Teacher" title="Teacher">🔒</button>
+ </div>
+ <nav id="tabs"></nav>
+</header>
+<main id="main"></main>
+<div id="modal" class="hidden"><div class="box" id="mbox"></div></div>
+<div id="toast" class="hidden"></div>
+<div id="printArea"></div>
+
+<script>
+const PARTS = [
+{ id:1, title:"Part 1 · Multiple choice", unit:"Unit 1", type:"mc", letters:"ABC",
+  instr:"You will hear three different extracts. For questions 1–6, choose the answer (A, B or C) which fits best according to what you hear. There are two questions for each extract.",
+  groups:[{h:"Extract One",c:"You hear a phone conversation about piano lessons.",q:[1,2]},{h:"Extract Two",c:"You hear two friends talking about childhood ambitions.",q:[3,4]},{h:"Extract Three",c:"You hear two friends talking about an award.",q:[5,6]}],
+  qs:{1:{q:"Why does the boy want to stop his piano lessons?",o:["He doesn’t think he’ll ever be good enough to make a career out of it.","He feels that he has already fulfilled his piano-playing ambitions.","He would prefer not to be taught by his father."]},
+      2:{q:"The piano teacher believes that",o:["the boy’s father has a better chance of motivating him than she does.","she has a better chance of motivating the boy than his father does.","the boy needs to be internally motivated."]},
+      3:{q:"The man didn’t realise his childhood ambition because",o:["his parents persuaded him to do something different.","he didn’t commit to pursuing it.","he didn’t have the right skills or tools."]},
+      4:{q:"The man and the woman both think",o:["he’s too old to change careers.","it wouldn’t be safe for him to leave his job.","it would be possible to work and study at the same time."]},
+      5:{q:"How does the woman feel about the award?",o:["guilty","proud","jealous"]},
+      6:{q:"What is the man doing?",o:["reassuring the woman of her ability","sympathising with her lack of confidence","persuading her to try harder"]}},
+  key:{1:"B",2:"C",3:"B",4:"C",5:"A",6:"A"},
+  focus:{1:"a speaker’s reason (listen past the first idea mentioned)",2:"a speaker’s opinion",3:"cause and effect in a conversation",4:"agreement between two speakers",5:"a speaker’s feelings",6:"the purpose of what a speaker says"}
+},
+{ id:2, title:"Part 2 · Sentence completion", unit:"Unit 2", type:"gap",
+  instr:"You will hear a tour guide called Kerry Edwards talking about her city’s history. For questions 7–14, complete the sentences with a word or short phrase.",
+  heading:"HISTORICAL WALKING TOUR OF THE CITY",
+  sents:{7:["Participants will get a chance to win","in the final quiz."],8:["The location of a battle fought hundreds of years ago is now used as a","."],9:["There is now a","where a factory once stood."],10:["Kerry says the closure of the factory had a","on the city."],11:["Some","bought the derelict site in the 2010s."],12:["Kerry says she finds","fascinating."],13:["The tourists are going to visit a","on a hill."],14:["Kerry says the city walls were destroyed due to","in the 1900s."]},
+  key:{7:["SOUVENIRS"],8:["CAR PARK","CARPARK"],9:["HOUSING ESTATE"],10:["DEVASTATING IMPACT"],11:["PROPERTY DEVELOPERS"],12:["URBAN HISTORY"],13:["CASTLE","MEDIEVAL CASTLE","MEDIAEVAL CASTLE"],14:["ECONOMIC DEVELOPMENT"]},
+  focus:{7:"a plural noun (prizes)",8:"a compound noun (a place)",9:"a compound noun (a place)",10:"adjective + noun collocation",11:"a group of people (compound noun)",12:"a subject of study",13:"a historic building",14:"a cause (adjective + noun)"}
+},
+{ id:3, title:"Part 3 · Multiple choice", unit:"Unit 5", type:"mc", letters:"ABCD",
+  instr:"You will hear an interview in which two pen friends called Olive Thompson and Sophie Van Dyke are talking about their friendship. For questions 15–20, choose the answer (A, B, C or D) which fits best according to what you hear.",
+  qs:{15:{q:"Why did Sophie and Olive become pen friends?",o:["They were interested in each other’s countries.","They both wanted to practise their English.","They met during Olive’s school trip.","Somebody thought they could help each other."]},
+      16:{q:"What was the problem during their early exchanges?",o:["Their conversations were boring and predictable.","Sophie struggled to express how she really felt in English.","One of them accidentally offended the other.","Olive threatened to stop writing."]},
+      17:{q:"Why did Olive write such a long letter to Sophie?",o:["She wanted advice about her trip.","She wanted to replace the friends who had treated her badly.","She couldn’t stop writing once she started.","She was keen to describe her problems at school."]},
+      18:{q:"What was the main reason it took so long for Olive to receive a reply from Sophie?",o:["Sophie didn’t understand the letter at first.","It took Sophie a long time to write her reply.","Sophie wasn’t sure whether to post her reply or not.","The reply was lost in the postal system."]},
+      19:{q:"When they first met face to face,",o:["they chatted about their favourite books and programmes.","they enjoyed being together even though they didn’t say much.","they found that they were able to understand each other without needing to talk.","they realised that they communicated better with each other in writing."]},
+      20:{q:"How do they mainly communicate with each other now?",o:["by posting hand-written letters","by email","via social media","using video calls"]}},
+  key:{15:"D",16:"A",17:"C",18:"B",19:"D",20:"A"},
+  focus:{15:"the origin of a situation",16:"identifying a problem described indirectly",17:"a speaker’s reason",18:"the MAIN reason among several mentioned",19:"a conclusion the speakers reached",20:"the present situation (not the past)"}
+},
+{ id:4, title:"Part 4 · Multiple matching", unit:"Unit 6", type:"match2",
+  instr:"You will hear five short extracts in which people are talking about things they have learnt. While you listen, you must complete both tasks.",
+  tasks:[{h:"TASK ONE",c:"For questions 21–25, choose from the list (A–H) what each person enjoyed.",q:[21,22,23,24,25],
+    opts:{A:"having conversations with other people",B:"someone’s positive attitude",C:"the clean environment",D:"being asked for details",E:"using a phone for the first time",F:"being given regular reminders",G:"being similar to someone else",H:"having a meal"}},
+   {h:"TASK TWO",c:"For questions 26–30, choose from the list (A–H) what new thing each person has learnt.",q:[26,27,28,29,30],
+    opts:{A:"how to manage other people",B:"different types of people can do the activity",C:"there is more than one way to learn something",D:"how to do something more quickly",E:"dealing with online learning",F:"a good teacher needs to be an expert",G:"planning their time more effectively",H:"creating something from scratch"}}],
+  key:{21:"D",22:"F",23:"B",24:"G",25:"C",26:"G",27:"C",28:"E",29:"H",30:"B"},
+  focus:{21:"Speaker 1 – what they enjoyed",22:"Speaker 2 – what they enjoyed",23:"Speaker 3 – what they enjoyed",24:"Speaker 4 – what they enjoyed",25:"Speaker 5 – what they enjoyed",26:"Speaker 1 – what they learnt",27:"Speaker 2 – what they learnt",28:"Speaker 3 – what they learnt",29:"Speaker 4 – what they learnt",30:"Speaker 5 – what they learnt"}
+}
+];
+</script>
+<script>
+"use strict";
+const KEY='cae_final_listening_v1', PIN='2026';
+const TOTAL=PARTS.reduce((s,p)=>s+Object.keys(p.key).length,0);
+let S=load()||fresh();
+function fresh(){return {name:'',started:null,answers:{},log:[],finished:false,finishedAt:null,cur:1};}
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const now=()=>Date.now();
+const hm=ts=>new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),2200);}
+const ans=(p,i)=>(S.answers[p]||{})[i];
+function setAns(p,i,v){if(S.finished)return;S.answers[p]=S.answers[p]||{};S.answers[p][i]=v;save();updProg();}
+
+/* integrity */
+let hiddenAt=null,printing=0;
+function logEv(type,detail){if(!S.started||S.finished)return;S.log.push({t:now(),type,detail:detail||'',part:S.cur});save();}
+document.addEventListener('visibilitychange',()=>{if(!S.started||S.finished||now()-printing<90000)return;if(document.hidden){hiddenAt=now();}else if(hiddenAt){logEv('left',Math.round((now()-hiddenAt)/1000)+' s away');hiddenAt=null;toast('⚠️ Leaving the app is recorded in your report');}});
+window.addEventListener('pagehide',()=>{if(S.started&&!S.finished){S.log.push({t:now(),type:'left',detail:'page closed/reloaded',part:S.cur});save();}});
+document.addEventListener('paste',e=>{if(!S.started||S.finished)return;logEv('paste','pasted text');toast('⚠️ Copy and paste is recorded in your report');e.preventDefault();});
+document.addEventListener('copy',()=>logEv('copy','copied text'));
+
+/* scoring */
+function norm(s){return String(s||'').toUpperCase().replace(/[’‘`´]/g,"'").replace(/[^A-Z' ]/g,' ').replace(/\s+/g,' ').trim().replace(/^(A|AN|THE|SOME) /,'');}
+function itemScore(p,i){const a=ans(p.id,i);if(a==null||a==='')return 0;const k=p.key[i];if(p.type==='gap')return k.map(norm).includes(norm(a))?1:0;return a===k?1:0;}
+function partScore(p){let s=0,answered=0;const wrong=[];Object.keys(p.key).forEach(i=>{const v=itemScore(p,i);s+=v;if(!v)wrong.push(+i);const a=ans(p.id,i);if(a!=null&&a!=='')answered++;});const n=Object.keys(p.key).length;return{s,max:n,n,pct:s/n,wrong,answered};}
+function bandOf(pct){if(pct>=0.8)return{c:'b-c2',t:'Above C1 – C2 range',es:'por encima del C1 (rango C2)'};if(pct>=0.6)return{c:'b-c1',t:'Within the C1 band',es:'dentro de la banda C1'};if(pct>=0.4)return{c:'b-b2',t:'B2 level',es:'nivel B2'};if(pct>=0.2)return{c:'b-b1',t:'B1 level',es:'nivel B1'};return{c:'b-b1',t:'Below B1',es:'por debajo de B1'};}
+function scale(raw){const pts=[[0,122],[7,142],[11,160],[18,180],[26,200],[30,210]];for(let i=1;i<pts.length;i++){if(raw<=pts[i][0]){const[a,b]=pts[i-1],[c,d]=pts[i];return Math.round(b+(raw-a)*(d-b)/(c-a));}}return 210;}
+function grade(sc){if(sc>=200)return'C1 Advanced – Grade A (C2 level)';if(sc>=193)return'C1 Advanced – Grade B (C1)';if(sc>=180)return'C1 Advanced – Grade C (C1)';if(sc>=160)return'B2 level (Cambridge English Scale 160–179)';return'Below B2';}
+const SKILL={1:['understanding gist, opinion and attitude in short conversations','listening for feelings and purpose, not just the words you recognise'],
+2:['catching specific information and spelling it correctly','writing the exact words you hear and checking that the sentence makes sense'],
+3:['following a long interview for opinion and detail','separating the main reason from distractors that are also mentioned'],
+4:['recognising paraphrase and attitude across several speakers','doing both tasks at the same time and listening for paraphrase']};
+const SKILL_ES={1:'comprensión de conversaciones breves (opiniones, sentimientos y propósito)',2:'captar información específica y escribirla correctamente',3:'seguir una entrevista larga e identificar opiniones y detalles',4:'reconocer paráfrasis entre varios hablantes'};
+
+/* render */
+function updProg(){let n=0;PARTS.forEach(p=>{const r=partScore(p);n+=r.answered;const t=document.querySelector('.tab[data-p="'+p.id+'"]');if(t){t.querySelector('.dot').textContent=r.answered+'/'+r.n;t.classList.toggle('done',r.answered===r.n);}});$('#prog').textContent=n+'/'+TOTAL;}
+function buildTabs(){$('#tabs').innerHTML=PARTS.map(p=>`<button class="tab" data-p="${p.id}">P${p.id}<span class="dot"></span></button>`).join('')+`<button class="tab" data-p="fb">🏆 Feedback</button>`;
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const v=b.dataset.p;if(v==='fb'){if(!S.finished){askFinish();return;}showFeedback();}else go(+v);});}
+function markTabs(){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',String(S.cur)===b.dataset.p));const on=document.querySelector('.tab.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest'});}
+function go(n){S.cur=n;save();renderPart(PARTS.find(p=>p.id===n));markTabs();window.scrollTo(0,0);}
+const dis=()=>S.finished?'disabled':'';
+function mcQ(p,i){const q=p.qs[i],v=ans(p.id,i);return `<div class="q"><div class="qt"><span class="gapnum">${i}</span> ${q.q}</div>${q.o.map((o,k)=>{const L=p.letters[k];return `<label class="opt ${v===L?'sel':''}"><input type="radio" name="q${i}" data-i="${i}" value="${L}" ${v===L?'checked':''} ${dis()}><span><b>${L}</b> ${o}</span></label>`}).join('')}</div>`;}
+function renderPart(p){
+ let h=`<div class="card"><span class="badge">${p.unit}</span><h2>${p.title}</h2><div class="instr">${p.instr}</div><div class="ear">🎧 <span>Your teacher will play the recording <b>twice</b>. Read the questions now.</span></div></div><div class="card">`;
+ if(p.type==='mc'){
+  if(p.groups)p.groups.forEach(g=>{h+=`<div class="grp">${g.h} <i>– ${g.c}</i></div>`+g.q.map(i=>mcQ(p,i)).join('');});
+  else h+=Object.keys(p.qs).map(i=>mcQ(p,i)).join('');
+ } else if(p.type==='gap'){
+  h+=`<h3 style="text-align:center">${p.heading}</h3>`+Object.entries(p.sents).map(([i,s])=>{const v=ans(p.id,i)||'';return `<div class="sent">${s[0]} <span class="gapnum">${i}</span><br><input class="gin ${v?'filled':''}" data-i="${i}" value="${esc(v)}" ${dis()} autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Question ${i}"> ${s[1]}</div>`;}).join('');
+ } else if(p.type==='match2'){
+  p.tasks.forEach(t=>{h+=`<h3>${t.h}</h3><div>${t.c}</div><div class="optlist">${Object.entries(t.opts).map(([L,o])=>`<div><b>${L}</b>${o}</div>`).join('')}</div>`+t.q.map((i,k)=>{const v=ans(p.id,i);return `<div class="q"><div class="qt"><span class="gapnum">${i}</span> Speaker ${k+1}</div><div class="letters">${Object.keys(t.opts).map(L=>`<button class="lb ${v===L?'sel':''}" data-i="${i}" data-v="${L}" ${dis()}>${L}</button>`).join('')}</div><div class="chosen" data-ch="${i}">${v?v+' – '+t.opts[v]:''}</div></div>`;}).join('');});
+ }
+ h+=`</div><div class="nav">${p.id>1?`<button class="btn sec2" id="prevB">← Part ${p.id-1}</button>`:'<span></span>'}${p.id<PARTS.length?`<button class="btn" id="nextB">Part ${p.id+1} →</button>`:`<button class="btn hot" id="nextB">🏁 Finish</button>`}</div>`;
+ if(S.finished)h=`<div class="card" style="background:#eafaf2;border-color:var(--ok);color:#0b6b45;font-weight:700">✅ Test finished – answers are locked. Go to 🏆 Feedback.</div>`+h;
+ $('#main').innerHTML=h;
+ document.querySelectorAll('#main input.gin').forEach(e=>e.oninput=()=>{setAns(p.id,e.dataset.i,e.value.toUpperCase());e.classList.toggle('filled',!!e.value.trim());});
+ document.querySelectorAll('#main input[type=radio]').forEach(e=>e.onchange=()=>{setAns(p.id,e.dataset.i,e.value);document.querySelectorAll(`input[name=q${e.dataset.i}]`).forEach(r=>r.closest('.opt').classList.toggle('sel',r.checked));});
+ document.querySelectorAll('#main .lb').forEach(b=>b.onclick=()=>{const i=b.dataset.i;const v=ans(p.id,i)===b.dataset.v?'':b.dataset.v;setAns(p.id,i,v);b.parentNode.querySelectorAll('.lb').forEach(x=>x.classList.toggle('sel',x.dataset.v===v));const ch=document.querySelector(`[data-ch="${i}"]`);if(ch){const t=p.tasks.find(t=>t.q.includes(+i));ch.textContent=v?v+' – '+t.opts[v]:'';}});
+ const pb=$('#prevB');if(pb)pb.onclick=()=>go(p.id-1);
+ $('#nextB').onclick=()=>{if(p.id<PARTS.length)go(p.id+1);else if(S.finished)showFeedback();else askFinish();};
+}
+
+/* start */
+function renderStart(){
+ $('#top').classList.add('hidden');
+ $('#main').innerHTML=`<div class="card" style="text-align:center;background:linear-gradient(160deg,#0f3d55,#0f7c86 60%,#ff6b4a);color:#fff;border:0"><div style="font-size:46px">🎧</div><h1>End-of-year Challenge</h1><div style="font-weight:700;font-size:18px">C1 Advanced · Listening</div><div style="opacity:.9">Ready for C1 Advanced · Units 1–8</div></div>
+ <div class="card"><h2>Before you start</h2><ul class="tight"><li><b>4 parts, 30 questions</b> – exactly like the real exam.</li><li>Your teacher plays each recording <b>twice</b>. Answer on your phone while you listen.</li><li>Answers are <b>saved automatically</b>. Move between parts with the tabs.</li><li>Leaving the app or copying/pasting <b>is recorded</b> in your report.</li><li>When you finish, you get <b>feedback for every part</b>. Then press <b>📄 Report</b> to save the PDF and send it to your teacher.</li></ul>
+ <label class="f" for="nm">Full name</label><input class="tin" id="nm" placeholder="Name and surname" autocomplete="name" value="${esc(S.name)}"><div style="height:14px"></div><button class="btn hot big" id="goB">Start →</button></div>
+ <div style="text-align:center"><button class="btn sec2" id="teachStart">🔒 Teacher</button></div>`;
+ $('#goB').onclick=()=>{const n=$('#nm').value.trim();if(n.split(/\s+/).length<2){toast('Please write your name and surname');$('#nm').focus();return;}S.name=n;S.started=now();save();enterTest();};
+ $('#teachStart').onclick=teacher;
+}
+function enterTest(){$('#top').classList.remove('hidden');$('#who').textContent=S.name;buildTabs();updProg();if(S.cur==='fb'&&S.finished)showFeedback();else go(typeof S.cur==='number'?S.cur:1);$('#finBtn').textContent=S.finished?'🏆 Feedback':'🏁 Finish';}
+
+/* modal */
+function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.remove('hidden');}
+function closeModal(){$('#modal').classList.add('hidden');}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+function askFinish(){const n=PARTS.reduce((s,p)=>s+partScore(p).answered,0);const miss=PARTS.filter(p=>{const r=partScore(p);return r.answered<r.n;}).map(p=>'P'+p.id+' ('+(partScore(p).n-partScore(p).answered)+' blank)');
+ modal(`<h2>Finish the test?</h2><p>You have answered <b>${n} of ${TOTAL}</b> questions.</p>${miss.length?`<p class="neg">Still blank: ${miss.join(', ')}</p>`:''}<p>Only finish when your teacher has played <b>all four parts</b>. After finishing, your answers will be <b>locked</b>.</p><div class="nav"><button class="btn sec2" id="mNo">Keep working</button><button class="btn hot" id="mYes">Yes, finish</button></div>`);
+ $('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{S.finished=true;S.finishedAt=now();save();closeModal();$('#finBtn').textContent='🏆 Feedback';showFeedback();};}
+$('#finBtn').onclick=()=>{if(S.finished)showFeedback();else askFinish();};
+
+/* feedback */
+function results(){const parts=PARTS.map(p=>({p,r:partScore(p)}));const raw=parts.reduce((s,x)=>s+x.r.s,0);return{parts,raw,sc:scale(raw)};}
+function partFeedback(p,r){const pos=[],neg=[],b=bandOf(r.pct);
+ if(r.pct>=0.8)pos.push('Excellent '+SKILL[p.id][0]+'.');else if(r.pct>=0.6)pos.push('Good '+SKILL[p.id][0]+'.');else if(r.s>0)pos.push(`You got ${r.s} of ${r.n} right – a base to build on.`);
+ const right=Object.keys(p.key).filter(i=>!r.wrong.includes(+i));if(right.length&&r.pct<1)pos.push('Correct: '+right.slice(0,4).map(i=>p.focus[i]).join('; ')+(right.length>4?'…':'')+'.');
+ if(r.pct===1)pos.push('Perfect score in this part! 🌟');
+ if(r.wrong.length){const blank=r.wrong.filter(i=>{const a=ans(p.id,i);return a==null||a==='';});const wr=r.wrong.filter(i=>!blank.includes(i));
+  if(wr.length)neg.push('Review: '+wr.map(i=>`Q${i} – ${p.focus[i]}`).join('; ')+'.');
+  if(p.type==='gap'&&wr.length)neg.push('In Part 2, spelling must be correct and the words must fit the sentence grammatically.');
+  if(blank.length)neg.push(`Left blank: Q${blank.join(', Q')}. In the exam, never leave an answer empty.`);
+  if(r.pct<0.6)neg.push('Work on '+SKILL[p.id][1]+'.');}
+ return{pos,neg,b};}
+function showFeedback(){S.cur='fb';save();markTabs();window.scrollTo(0,0);
+ const R=results(),ob=bandOf(R.raw/TOTAL);
+ let h=`<div class="card" style="text-align:center"><h1>🏆 Your feedback, ${esc(S.name.split(' ')[0])}</h1><div class="big-score">${R.raw}<span style="font-size:20px;color:var(--muted)"> / ${TOTAL}</span></div><div style="margin:8px 0"><span class="band ${ob.c}">${ob.t}</span></div><div>Estimated Cambridge English Scale: <b>${R.sc}</b><br><small>${grade(R.sc)}</small></div><div style="font-size:13px;color:var(--muted);margin-top:6px">C1 pass mark ≈ 18/30 (180)</div><button class="btn hot big" style="margin-top:14px" id="pdfB">📄 Save / print my report (PDF)</button></div>`;
+ R.parts.forEach(({p,r})=>{const f=partFeedback(p,r);const col=r.pct>=0.8?'#12a36b':r.pct>=0.6?'#2f86d6':r.pct>=0.4?'#f5a524':'#e0344b';
+  h+=`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${p.title}</b><span><b>${r.s}/${r.max}</b> <span class="band ${f.b.c}">${f.b.t}</span></span></div><div class="pbar"><i style="width:${Math.round(r.pct*100)}%;background:${col}"></i></div>${f.pos.map(x=>`<div><span class="pos">✔</span> ${x}</div>`).join('')}${f.neg.map(x=>`<div><span class="neg">✘</span> ${x}</div>`).join('')}</div>`;});
+ h+=`<div class="card"><h3>📌 Comentario para la familia</h3><p>${esc(parentText(R))}</p></div>`;
+ $('#main').innerHTML=h;$('#pdfB').onclick=printReport;}
+function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];}
+function parentText(R){const first=S.name.split(' ')[0];const strong=R.parts.filter(x=>x.r.pct>=0.6).map(x=>SKILL_ES[x.p.id]);const weak=R.parts.filter(x=>x.r.pct<0.6).map(x=>SKILL_ES[x.p.id]);const b=bandOf(R.raw/TOTAL);
+ let t=`${first} realizó el desafío final de Listening (C1 Advanced, unidades 1 a 8) y obtuvo ${R.raw} de ${TOTAL} puntos, lo que equivale aproximadamente a ${R.sc} en la escala Cambridge (${b.es}). `;
+ t+=strong.length?`Sus fortalezas están en ${list(strong)}. `:'Todavía no alcanzó la banda C1 en ninguna parte, pero el desafío muestra con claridad en qué enfocarse. ';
+ t+=weak.length?`Le conviene seguir practicando ${list(weak)}. `:'Mostró un desempeño sólido en todas las partes. ';
+ t+=R.sc>=180?'¡Felicitaciones! Su comprensión auditiva está al nivel del examen C1 Advanced.':R.sc>=160?'Está cerca del nivel C1: escuchar podcasts y series en inglés durante las vacaciones le ayudará a alcanzarlo.':'Recomendamos escuchar inglés a diario (podcasts, noticias, series con subtítulos en inglés) para afianzar el nivel.';
+ return t;}
+
+/* report */
+function printReport(){if(!S.finished)S.log.push({t:now(),type:'report',detail:'report opened before finishing',part:S.cur});save();
+ const R=results(),ob=bandOf(R.raw/TOTAL);const leaves=S.log.filter(x=>x.type==='left'),pastes=S.log.filter(x=>x.type==='paste'||x.type==='copy'),reps=S.log.filter(x=>x.type==='report');
+ let h=`<h1>C1 Advanced · Listening – End-of-year Challenge (Units 1–8)</h1>
+ <div class="pp"><b>Student:</b> ${esc(S.name)} &nbsp; <b>Date:</b> ${new Date().toLocaleDateString('en-GB')} &nbsp; <b>Started:</b> ${S.started?hm(S.started):'-'} &nbsp; <b>Finished:</b> ${S.finishedAt?hm(S.finishedAt):'<span class="red">NOT FINISHED (report printed during the test)</span>'}</div>
+ <div class="pp"><b>Total: ${R.raw}/${TOTAL}</b> · Estimated Cambridge English Scale: <b>${R.sc}</b> · ${grade(R.sc)} · ${ob.t}</div>
+ <div class="pp"><b>Integrity log</b><br>${leaves.length?`<span class="red">⚠ Left the app ${leaves.length} time(s): ${leaves.map(x=>hm(x.t)+' (Part '+x.part+', '+x.detail+')').join('; ')}</span>`:'✔ Did not leave the app during the test.'}<br>${pastes.length?`<span class="red">⚠ Copy/paste detected ${pastes.length} time(s): ${pastes.map(x=>hm(x.t)+' '+x.type+' (Part '+x.part+')').join('; ')}</span>`:'✔ No copy and paste detected.'}${reps.length?`<br><span class="red">⚠ Report opened before finishing ${reps.length} time(s).</span>`:''}</div>
+ <table><tr><th>Part</th><th>Score</th><th>Level</th><th>Items (✓ correct · ✗ wrong · – blank)</th></tr>`;
+ R.parts.forEach(({p,r})=>{h+=`<tr><td>${p.title} <small>(${p.unit})</small></td><td>${r.s}/${r.max}</td><td>${bandOf(r.pct).t}</td><td>${Object.keys(p.key).map(i=>{const a=ans(p.id,i);const v=itemScore(p,i);return i+':'+(a?(v?'✓':'✗'):'–')+(a?(p.type==='gap'?' <i>'+esc(a)+'</i>':' '+a):'');}).join(' · ')}</td></tr>`;});
+ h+='</table>';
+ R.parts.forEach(({p,r})=>{const f=partFeedback(p,r);h+=`<div class="pp"><b>${p.title}</b> – ${r.s}/${r.max} – ${f.b.t}<br>${f.pos.map(x=>'✔ '+esc(x)).join('<br>')}${f.pos.length&&f.neg.length?'<br>':''}${f.neg.map(x=>'✘ '+esc(x)).join('<br>')}</div>`;});
+ h+=`<div class="pp"><b>Comentario para la familia</b><br>${esc(parentText(R))}</div><p style="font-size:10px;color:#666">Scale scores are estimates based on the raw score (C1 Advanced Listening: 30 marks; ≈18 = 180). Teacher: Mr Richard Candia.</p>`;
+ $('#printArea').innerHTML=h;printing=now();hiddenAt=null;
+ setTimeout(()=>{try{window.print();}catch(e){toast('Open this page in Chrome or Safari to save the PDF');}},150);}
+$('#repBtn').onclick=()=>{if(!S.finished){modal(`<h2>Report</h2><p>You haven’t finished yet. The report will show your <b>current</b> score and will say that the test was not finished.</p><div class="nav"><button class="btn sec2" id="mNo">Back</button><button class="btn" id="mYes">Print anyway</button></div>`);$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{closeModal();printReport();};}else printReport();};
+
+/* teacher */
+function teacher(){modal(`<h2>🔒 Teacher</h2><input class="tin" id="pin" type="password" inputmode="numeric" placeholder="PIN"><div class="nav" style="margin-top:12px"><button class="btn sec2" id="mNo">Close</button><button class="btn" id="mYes">Enter</button></div>`);$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{if($('#pin').value!==PIN){toast('Wrong PIN');return;}teacherPanel();};}
+function teacherPanel(){const k=PARTS.map(p=>`<div><b>P${p.id}</b> (${p.unit}): ${Object.entries(p.key).map(([i,v])=>i+' '+(Array.isArray(v)?v.join(' / '):v)).join(' · ')}</div>`).join('');
+ modal(`<h2>Teacher panel</h2><button class="btn hot big" id="rst">🔄 New student (reset this device)</button><div style="height:10px"></div><button class="btn sec2 big" id="tpr">📄 Print this student’s report</button><details style="margin-top:12px"><summary><b>Answer key</b></summary><div style="font-size:13px;margin-top:6px">${k}</div></details><div class="nav" style="margin-top:12px"><span></span><button class="btn sec2" id="mNo">Close</button></div>`);
+ $('#mNo').onclick=closeModal;$('#tpr').onclick=()=>{closeModal();printReport();};$('#rst').onclick=()=>{S=fresh();save();closeModal();renderStart();toast('Ready for a new student');};}
+$('#teachBtn').onclick=teacher;
+
+if(S.started)enterTest();else renderStart();
+</script>
+</body>
+</html>
