@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a2e57">
+<title>C1 Advanced · Writing · Final Challenge</title>
+<style>
+:root{--ink:#2a1630;--muted:#6c5a70;--bg:#fbf1f5;--card:#fff;--pri:#a0346b;--deep:#5a1d43;--hot:#ff6b4a;--ok:#12a36b;--bad:#e0344b;--warn:#f59e0b;--line:#f0d9e4}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:700;touch-action:manipulation}
+button:disabled{opacity:.5}
+.hidden{display:none!important}
+#top{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#5a1d43,#a0346b);color:#fff;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));box-shadow:0 3px 12px rgba(0,0,0,.18)}
+#top .row{display:flex;align-items:center;gap:8px}
+#top .ttl{font-weight:800;font-size:14px;flex:1;min-width:0;line-height:1.15}
+#top .ttl small{display:block;font-weight:500;opacity:.85;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#clock{font-variant-numeric:tabular-nums;font-weight:900;font-size:20px;background:rgba(255,255,255,.18);border-radius:12px;padding:4px 10px;white-space:nowrap}
+#clock.warn{background:#f59e0b;color:#2a1630}
+#clock.over{background:#e0344b;color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){#clock.over{animation:none}}
+.tbtn{background:#fff;color:#5a1d43;padding:7px 10px;font-size:13px;border-radius:10px;flex:1 1 auto}
+#teachBtn{flex:0 0 auto}
+main{max-width:860px;margin:0 auto;padding:14px 12px 150px}
+.card{background:var(--card);border-radius:18px;padding:18px 16px;margin:0 0 16px;box-shadow:0 4px 18px rgba(90,29,67,.08);border:1px solid var(--line)}
+h1{font-size:24px;margin:.2em 0 .4em;line-height:1.2}
+h2{font-size:20px;margin:.1em 0 .5em;color:var(--deep)}
+h3{font-size:17px;margin:.2em 0 .5em;color:var(--deep)}
+.badge{display:inline-block;background:#ffe3dc;color:#b2341a;font-weight:800;border-radius:8px;padding:2px 8px;font-size:12px}
+.task p{margin:0 0 10px}
+.notes{border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:#fffafc}
+.notes ul{margin:6px 0;padding-left:20px}
+.notes q{font-style:italic}
+details.tk summary{font-weight:800;cursor:pointer;color:var(--deep)}
+textarea{width:100%;min-height:52vh;border:2px solid #e2bdd0;border-radius:14px;padding:14px;font:inherit;font-size:17px;line-height:1.6;resize:vertical;background:#fff;color:var(--ink)}
+textarea:focus{outline:3px solid #ffb199;border-color:var(--hot)}
+.wc{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-weight:800}
+.wcn{font-size:22px;font-variant-numeric:tabular-nums}
+.wcn.low{color:var(--warn)}.wcn.ok{color:var(--ok)}.wcn.high{color:var(--bad)}
+.hint{font-size:13px;color:var(--muted);font-weight:600}
+.btn{background:var(--pri);color:#fff}
+.btn.sec2{background:#f6e3ec;color:var(--deep)}
+.btn.hot{background:linear-gradient(90deg,#ff6b4a,#ff3d77);color:#fff}
+.btn.big{font-size:18px;padding:14px 18px;width:100%}
+label.f{display:block;font-weight:700;margin:10px 0 4px}
+.tin{width:100%;border:2px solid #e2bdd0;border-radius:12px;padding:12px;font-size:17px}
+ul.tight{margin:6px 0;padding-left:20px}
+.pbar{height:12px;border-radius:999px;background:#eee;overflow:hidden;margin:6px 0}
+.pbar i{display:block;height:100%;border-radius:999px}
+.band{display:inline-block;border-radius:8px;padding:2px 8px;font-weight:800;font-size:13px}
+.b-c2{background:#d7f5e8;color:#0b6b45}.b-c1{background:#dff2ff;color:#0b4f80}.b-b2{background:#fff1cf;color:#7a5200}.b-b1{background:#ffe0e4;color:#8f1427}
+.pos{color:var(--ok);font-weight:700}.neg{color:var(--bad);font-weight:700}
+.big-score{font-size:46px;font-weight:900;color:var(--deep);line-height:1}
+table.sc{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+table.sc td{padding:6px 4px;border-bottom:1px solid var(--line)}
+table.sc td.r{text-align:right;font-weight:800;white-space:nowrap}
+.red{color:var(--bad);font-weight:800}
+.essay p{margin:0 0 10px}
+mark{border-radius:4px;padding:0 2px;color:inherit}
+.h-link{background:#c9f2df}.h-voc{background:#cfe6ff}.h-inf{background:#ffd9a8}.h-err{background:#ffc2cc;text-decoration:underline wavy #d0021b}.h-rep{background:#e6d6ff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;margin:6px 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:16px;height:12px;border-radius:3px}
+#modal{position:fixed;inset:0;background:rgba(40,10,30,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+#modal .box{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:18px;max-height:88vh;overflow:auto}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:8px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:#2a1630;color:#fff;padding:10px 16px;border-radius:12px;z-index:70;font-weight:700;max-width:80vw;text-align:center}
+#printArea{display:none}
+@media print{
+ body{background:#fff}
+ #top,main,#modal,#toast{display:none!important}
+ #printArea{display:block!important;font-size:12px;color:#000}
+ #printArea h1{font-size:19px;margin:0 0 6px}
+ #printArea .pp{border:1px solid #bbb;border-radius:8px;padding:8px;margin:8px 0;page-break-inside:avoid}
+ #printArea table{border-collapse:collapse;width:100%}
+ #printArea td,#printArea th{border:1px solid #bbb;padding:3px 6px;text-align:left;font-size:11.5px}
+ #printArea .essay{font-size:12.5px;line-height:1.6}
+ .red{color:#d00000!important;font-weight:700}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header id="top" class="hidden">
+ <div class="row"><div class="ttl">C1 Advanced · Writing<small id="who"></small></div><span id="clock">00:00</span></div>
+ <div class="row" style="margin-top:6px;gap:6px">
+  <button class="tbtn" id="taskBtn">📝 Task</button>
+  <button class="tbtn" id="repBtn">📄 Report</button>
+  <button class="tbtn" id="teachBtn" aria-label="Teacher" title="Teacher">🔒</button>
+ </div>
+</header>
+<main id="main"></main>
+<div id="modal" class="hidden"><div class="box" id="mbox"></div></div>
+<div id="toast" class="hidden"></div>
+<div id="printArea"></div>
+
+<script>
+/* ===== Automatic CAE essay estimator (heuristic) ===== */
+const G = (() => {
+const LINKERS = {
+ addition:["furthermore","moreover","in addition","what is more","besides","additionally","not only","as well as","also"],
+ contrast:["however","nevertheless","nonetheless","on the other hand","whereas","while","although","even though","despite","in spite of","on the contrary","yet","conversely","admittedly"],
+ cause:["therefore","consequently","as a result","thus","hence","due to","owing to","because of","since","as a consequence","for this reason","this means that"],
+ example:["for instance","for example","such as","to illustrate","in particular","namely","a case in point"],
+ sequence:["firstly","first of all","secondly","thirdly","finally","lastly","to begin with","initially","then"],
+ opinion:["in my opinion","in my view","i believe","i would argue","from my point of view","personally","it seems to me","i am convinced","to my mind","arguably"],
+ conclusion:["in conclusion","to conclude","to sum up","all in all","overall","on balance","taking everything into account","in summary","ultimately"]
+};
+const C1VOCAB = ["crucial","essential","invaluable","indispensable","beneficial","advantageous","effective","efficient","foster","enhance","boost","broaden","acquire","master","maintain","sustain","consolidate","proficiency","fluency","exposure","immersion","immerse","authentic","genuine","native speakers","accessible","affordable","cost-effective","convenient","flexible","tailored","engaging","motivating","motivation","discipline","self-discipline","consistency","consistent","commitment","dedication","perseverance","drawback","downside","advantage","benefit","insight","perspective","horizons","broaden their horizons","cultural","culture","context","colloquial","idiomatic","vocabulary","pronunciation","comprehension","undoubtedly","arguably","significantly","considerably","substantially","particularly","primarily","ultimately","essentially","inevitably","undeniably","highly","widely","readily","vast","wide range","a wide range of","variety","diverse","countless","numerous","considerable","significant","substantial","valuable","worthwhile","rewarding","demanding","challenging","overwhelming","isolated","outweigh","outweighs","compensate","enable","enables","allow","allows","facilitate","facilitates","encourage","encourages","promote","promotes","ensure","ensures","develop","improve","progress","opportunity","opportunities","resources","platforms","interactive","subtitles","genuinely","effortlessly","entertaining","enjoyable","effortless","play a key role","plays a key role","key role","in the long run","in the long term","on a daily basis","at one's own pace","at their own pace","at your own pace","first-hand","real-life","everyday","immersive","linguistic","competence","confidence","retain","reinforce","familiarise","expose","exposed"];
+const INFORMAL = ["gonna","wanna","gotta","kinda","sorta","stuff","guys","ok","okay","awesome","cool","super","lol","yeah","nope","pretty much","a lot of","lots of","loads of","get better","really really","so so","thing is","btw","u","ur","cuz","coz"];
+const ERRORS = [
+ [/\bmore (better|easier|easy|cheap|cheaper|fast|faster|good|big|bigger|hard|harder)\b/gi,"comparative: don’t use ‘more’ with a short adjective"],
+ [/\bpeoples\b/gi,"‘people’ is already plural"],[/\b(informations|advices|knowledges|researches|homeworks|evidences)\b/gi,"uncountable noun – no plural ‘s’"],
+ [/\bpeople (is|was|has)\b/gi,"‘people’ takes a plural verb"],[/\ban (university|useful|european|one)\b/gi,"use ‘a’ before a /j/ or /w/ sound"],[/\ba (hour|honest|english|important|interesting|easy|online|amazing|essay|example|idea|opportunity|other)\b/gi,"use ‘an’ before a vowel sound"],
+ [/\bdepend(s|ed|ing)? of\b/gi,"depend ON"],[/\bdiscuss(es|ed|ing)? about\b/gi,"discuss (no ‘about’)"],[/\bexplain (me|us|him|her|them)\b/gi,"explain TO someone"],[/\bin the other hand\b/gi,"ON the other hand"],
+ [/\bthe most of\b/gi,"most (of the) people – not ‘the most of’"],[/\bsince \d+ (years|months)\b/gi,"FOR + period of time"],[/\bmake (a question|questions)\b/gi,"ASK a question"],[/\bis (very|so) (important|good) for (learn|improve|practise|practice|study)\b/gi,"for + -ing / to + infinitive"],
+ [/\bfor (learn|improve|study|practise|watch|read|travel|speak)\b/gi,"use ‘to + infinitive’ (purpose), not ‘for + infinitive’"],[/\b(have|has) \d+ years\b/gi,"BE + age"],
+ [/\bassist to\b/gi,"assist ≠ asistir (use ‘attend’)"],[/\benglish\b/g,"capital letter: English"],[/\bits (very|a|the|so|more|not|really|important|free|good|easy|cheap|expensive|awesome|boring|difficult|hard|better|possible|necessary|essential)\b/gi,"it’s = it is (its = possessive)"],[/\bi\b(?!\.)/g,"capital ‘I’"],
+ [/\b(it|this) are\b/gi,"subject–verb agreement"],[/\b(she|he) (have|want|need|go)\b(?! to\b)/g,"third person singular -s"],[/\b(should|can|could|must|might|will) to \w+/gi,"modal + base form (no ‘to’)"],[/\bdoesn'?t (has|goes|wants|needs)\b/gi,"after ‘doesn’t’ use the base form"],
+];
+const SPELL = {"becouse":"because","alot":"a lot","definately":"definitely","untill":"until","wich":"which","beatiful":"beautiful","enviroment":"environment","goverment":"government","recieve":"receive","oportunity":"opportunity","oportunities":"opportunities","lenguage":"language","languaje":"language","studing":"studying","writting":"writing","begining":"beginning","knowlege":"knowledge","diferent":"different","necesary":"necessary","comunicate":"communicate","comunication":"communication","improove":"improve","tecnology":"technology","technologie":"technology","whit":"with","thats":"that's","dont":"don't","doesnt":"doesn't","cant":"can't","wont":"won't","isnt":"isn't","beggining":"beginning","grammer":"grammar","vocabulay":"vocabulary","vocabullary":"vocabulary","pronounciation":"pronunciation","exemple":"example","exemples":"examples","adquire":"acquire","adquiring":"acquiring","responsability":"responsibility","posibility":"possibility","posible":"possible","imposible":"impossible","sucess":"success","succesful":"successful","successfull":"successful","usefull":"useful","helpfull":"helpful","beautifull":"beautiful","finaly":"finally","realy":"really","interesant":"interesting","intresting":"interesting","importat":"important","importan":"important","benefical":"beneficial","benefit's":"benefits","persue":"pursue","excercise":"exercise","foreing":"foreign","foreigner's":"foreigners","cientific":"scientific","develope":"develop","developement":"development","independant":"independent","acommodation":"accommodation","accomodation":"accommodation","arguement":"argument","occured":"occurred","seperate":"separate","wether":"whether","truely":"truly","neccessary":"necessary","immediatly":"immediately","basicly":"basically","especialy":"especially","specially":"especially","tipical":"typical","enought":"enough","throught":"through","thinked":"thought","teached":"taught","learnt'":"learnt","childs":"children","womans":"women","mans":"men","peoples'":"people's","netflix":"Netflix","youtube":"YouTube","seies":"series","serie":"series","countrys":"countries","citys":"cities","studys":"studies","trully":"truly","mistery":"mystery","oportunitie":"opportunity","envolve":"involve","inmerse":"immerse","inmersion":"immersion","inmediately":"immediately","comunity":"community","effortlesly":"effortlessly","discipine":"discipline","diciplined":"disciplined","dicipline":"discipline","aplication":"application","aplications":"applications","resourses":"resources","recources":"resources","travell":"travel","traveling":"travelling","traveler":"traveller","travelers":"travellers","practicing":"practising","organize":"organise","realize":"realise","recognize":"recognise","favorite":"favourite","color":"colour","behavior":"behaviour","center":"centre"};
+const STOP = new Set("the a an and or but of to in on at for with by from as is are was were be been being it its this that these those there their they them he she we you i my our your his her not no do does did have has had will would can could should may might must so than then if when which who whom whose what how why all any some more most very also just only into about over such each other many much one two".split(" "));
+const TOPICS = [
+ {k:"online resources",w:["online","app","apps","website","websites","platform","platforms","podcast","podcasts","youtube","internet","digital","course online","online courses","duolingo","resources","web","virtual","e-learning","ai","chatbot"]},
+ {k:"travel and exchanges",w:["travel","travelling","traveling","abroad","exchange","exchanges","trip","trips","visit","visiting","country","countries","immersion","immerse","native speakers","overseas","foreign country","host family","living in"]},
+ {k:"reading and watching series",w:["read","reading","book","books","novel","novels","series","film","films","movie","movies","tv","television","subtitles","netflix","literature","magazines","newspapers","watching","watch","shows"]}
+];
+const COMPARE = /\b(more (effective|important|useful|beneficial|valuable|practical|efficient|successful|rewarding|realistic)|most (effective|important|useful|beneficial|valuable)|far (more|better)|much (more|better)|better (option|choice|way|method)|the (best|better)|outweighs?|preferable|superior|in my (opinion|view)|i (firmly )?believe|i would argue|from my point of view|to my mind|ultimately|on balance)\b/i;
+const STRUCT = [
+ [/(^|[.!?]\s+)(not only|never|rarely|seldom|hardly|no sooner|only (by|when|if|after|then|through)|under no circumstances|little (do|did)|not until|at no time|nowhere)\b/gim,"inversion / emphatic structure"],
+ [/(^|[.!?]\s+)(what (really |truly )?(matters|counts|makes|helps|is (important|essential|crucial)))\b|\bit is (precisely |only )?\w+ (that|who)\b/gim,"cleft sentence"],
+ [/\b(if|unless|provided that|as long as)\b[^.!?]*\b(would|could|might)\b|(^|[.!?]\s+)(were|should|had) (\w+ ){1,3}(to )?\w+/gim,"conditional / hypothetical structure"],
+ [/\b(is|are|was|were|be|been|being|get|gets)\s+(widely |often |easily |commonly |generally |rarely |highly )?(\w+ed|known|seen|done|given|taken|made|shown|thought|taught|written|spoken|understood|considered)\b/gi,"passive voice"],
+ [/,\s*(which|who|whose|whom)\b|\b(whereby|in which|through which)\b/gi,"relative clause"],
+ [/\b(would|could|might|should|must) have \w+(ed|en|t)\b/gi,"modal perfect"],
+ [/\b(having|being) \w+(ed|en)?\b,|(^|[.!?]\s+)\w+ing\b[^.!?]{3,40},/gim,"participle clause"]
+];
+function words(t){return (t.match(/[A-Za-z’']+(?:-[A-Za-z]+)*/g)||[]);}
+function count(t){return words(t).length;}
+function paragraphs(t){return t.split(/\n+/).map(s=>s.trim()).filter(s=>words(s).length>=8);}
+function sentences(t){return t.replace(/([.!?])\s+/g,'$1\n').split(/\n+/).map(s=>s.trim()).filter(s=>words(s).length>0);}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function phraseHits(lower,list){const found=[];list.forEach(p=>{const re=new RegExp('\\b'+p.replace(/[-\/\\^$*+?.()|[\]{}]/g,'\\$&').replace(/ /g,'\\s+')+'\\b','gi');const m=lower.match(re);if(m)found.push({p,n:m.length});});return found;}
+function clamp(x){return Math.max(0,Math.min(5,Math.round(x)));}
+
+function analyse(text){
+ const raw=String(text||'').replace(/\r/g,'').replace(/[’‘]/g,"'");
+ const lower=raw.toLowerCase();
+ const W=words(raw),n=W.length,P=paragraphs(raw),S=sentences(raw);
+ const R={n,paras:P.length,sents:S.length,crit:{},pos:{c:[],ca:[],o:[],l:[]},neg:{c:[],ca:[],o:[],l:[]},marks:[]};
+ // ---- Content
+ const cover=TOPICS.map(t=>{const h=phraseHits(lower,t.w);return {k:t.k,hits:h.reduce((s,x)=>s+x.n,0)};});
+ const covered=cover.filter(x=>x.hits>=2);
+ const cmp=COMPARE.test(lower);
+ const lastP=(P[P.length-1]||'').toLowerCase();
+ const concOpinion=COMPARE.test(lastP);
+ let c= covered.length>=2?3:covered.length===1?2:1;
+ if(cmp)c+=1; if(concOpinion)c+=1;
+ if(/\benglish|language\b/.test(lower)===false){c-=1;R.neg.c.push('The essay never mentions English or language learning – stay on the topic.');}
+ if(n<120)c=Math.min(c,1); else if(n<180)c=Math.min(c,2); else if(n<220)c=Math.min(c,4);
+ R.crit.c=clamp(c);
+ if(covered.length>=2)R.pos.c.push('You discussed '+covered.map(x=>'“'+x.k+'”').join(' and ')+'.');
+ else if(covered.length===1){R.neg.c.push('Only one point from the notes is developed (“'+covered[0].k+'”). The task asks you to discuss TWO.');}
+ else R.neg.c.push('The points in the notes are not clearly developed. Discuss two of them in detail.');
+ if(covered.length===3)R.neg.c.push('You seem to discuss all three points – the task asks for two, so focus and develop them more deeply.');
+ if(cmp)R.pos.c.push('You state which method is more effective – this answers the key part of the task.');else R.neg.c.push('You need to say clearly which method is MORE effective and why (e.g. “On balance, … is far more effective because…”).');
+ if(cmp&&!concOpinion)R.neg.c.push('Make your final opinion explicit again in the conclusion.');
+ // ---- Communicative achievement
+ const contr=(raw.match(/\b\w+'(t|re|m|ve|ll|d)\b|\b(it|that|there|what|he|she)'s\b/gi)||[]);
+ const informal=phraseHits(lower,INFORMAL).filter(x=>!(x.p==='u'||x.p==='ur')||true);
+ const excl=(raw.match(/!/g)||[]).length;
+ const concSignal=phraseHits(lower,LINKERS.conclusion).length>0;
+ const introOk=P.length>=2&&words(P[0]).length>=25;
+ let ca=3; if(concSignal)ca+=1; if(!contr.length&&!informal.length)ca+=1; if(contr.length>2)ca-=1; if(informal.length>1)ca-=1; if(excl>1)ca-=1; if(!introOk)ca-=1; if(n<180)ca=Math.min(ca,2);
+ R.crit.caPre=ca;
+ if(!contr.length&&!informal.length)R.pos.ca.push('Consistently neutral/formal register, appropriate for an essay.');
+ if(contr.length)R.neg.ca.push('Avoid contractions in a formal essay: '+[...new Set(contr.map(x=>x.toLowerCase()))].slice(0,6).join(', ')+'.');
+ if(informal.length)R.neg.ca.push('Informal expressions: '+informal.map(x=>'“'+x.p+'”').slice(0,6).join(', ')+'. Choose more formal alternatives.');
+ if(excl>1)R.neg.ca.push('Too many exclamation marks for an essay.');
+ if(concSignal)R.pos.ca.push('Clear conclusion signposted for the reader.');else R.neg.ca.push('Signal your conclusion clearly (In conclusion / On balance / All things considered…).');
+ if(introOk)R.pos.ca.push('The introduction presents the topic to the reader.');else R.neg.ca.push('Write a proper introduction that presents the issue before your arguments.');
+ // ---- Organisation
+ const lk={};Object.entries(LINKERS).forEach(([cat,l])=>phraseHits(lower,l).forEach(h=>{lk[h.p]={cat,n:h.n};}));
+ const distinct=Object.keys(lk).length,cats=new Set(Object.values(lk).map(x=>x.cat)).size;
+ const overused=Object.entries(lk).filter(([p,x])=>x.n>=4&&!['also','while','since','then','as well as','such as'].includes(p)).map(([p])=>p);
+ const BASIC=["also","firstly","first of all","secondly","thirdly","finally","lastly","then","however","for example","such as","in conclusion","to conclude","to sum up","in my opinion","because of","since","while","as well as","in addition","personally","overall","i believe"];
+ const ADV=["nevertheless","nonetheless","consequently","admittedly","conversely","on balance","hence","thus","what is more","not only","owing to","a case in point","taking everything into account","ultimately","yet","on the contrary","namely","to illustrate","i would argue","it seems to me","to my mind","i am convinced","arguably","for this reason","as a consequence","this means that","initially"];
+ const ks=Object.keys(lk),nb=ks.filter(k=>BASIC.includes(k)).length,na=ks.filter(k=>ADV.includes(k)).length,nm=ks.length-nb-na;
+ let o=1+Math.min(0.75,nb*0.2)+Math.min(1.5,nm*0.5)+Math.min(2,na*0.6);
+ if(P.length>=4&&P.length<=6)o+=0.5;else if(P.length===3)o-=1;else if(P.length<3)o-=2;else o-=0.5;
+ if(overused.length)o-=1;
+ if(na===0)R.neg.o.push('Try more sophisticated linkers: Nevertheless, Consequently, Admittedly, What is more, On balance.');
+ R.crit.o=clamp(o);
+ if(P.length>=4&&P.length<=6)R.pos.o.push('Good paragraphing: '+P.length+' paragraphs (introduction, body, conclusion).');
+ else if(P.length<4)R.neg.o.push('Only '+P.length+' paragraph(s). Use 4–5: introduction, one paragraph per method, conclusion. (Press Enter to start a new paragraph.)');
+ else R.neg.o.push(P.length+' paragraphs is too many – group related ideas together.');
+ if(distinct)R.pos.o.push('Linking devices used ('+distinct+'): '+Object.keys(lk).slice(0,10).join(', ')+'.');
+ if(distinct<6)R.neg.o.push('Use a wider range of linkers (e.g. Furthermore, Nevertheless, Consequently, Admittedly, On balance).');
+ if(overused.length)R.neg.o.push('Overused linker(s): '+overused.join(', ')+'.');
+ // ---- Language
+ const content=W.map(w=>w.toLowerCase()).filter(w=>!STOP.has(w)&&w.length>2);
+ const freq={};content.forEach(w=>freq[w]=(freq[w]||0)+1);
+ const repeated=Object.entries(freq).filter(([w,k])=>k>=5&&!['english','language','series','travel','online','people','students','learn','learning','reading','resources','countries','country'].includes(w)).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ const win=W.slice(0,200).map(w=>w.toLowerCase());const ttr=win.length?new Set(win).size/win.length:0;
+ const adv=phraseHits(lower,C1VOCAB);
+ const advN=adv.length;
+ const structs=[];STRUCT.forEach(([re,name])=>{const m=raw.match(re);if(m&&m.length)structs.push(name);});
+ const sl=S.map(s=>words(s).length);const avg=sl.length?sl.reduce((a,b)=>a+b,0)/sl.length:0;const sd=sl.length?Math.sqrt(sl.reduce((a,b)=>a+(b-avg)**2,0)/sl.length):0;
+ const errs=[];ERRORS.forEach(([re,msg])=>{const m=raw.match(re);if(m)m.forEach(x=>errs.push({t:x.trim(),msg}));});
+ (raw.match(/(?:^|[.!?]\s+)[a-z][a-z']*/g)||[]).forEach(x=>{const w=x.replace(/^[.!?\s]+/,'');if(w!=='i'&&!/^(e\.g|i\.e|etc)/.test(w))errs.push({t:w,msg:'capital letter at the start of a sentence'});});
+ const spell=[];W.forEach(w=>{const k=w.toLowerCase();if(SPELL[k]&&SPELL[k]!==w&&!(['traveling','traveler','travelers','practicing','organize','realize','recognize','favorite','color','behavior','center'].includes(k)))spell.push({t:w,fix:SPELL[k]});});
+ const amSp=W.filter(w=>['traveling','traveler','travelers','practicing','organize','realize','recognize','favorite','color','behavior','center'].includes(w.toLowerCase()));
+ let l=1;
+ l+= advN>=14?1.5:advN>=9?1:advN>=5?0.5:0;
+ l+= structs.length>=4?1.5:structs.length>=2?1:structs.length>=1?0.5:0;
+ l+= ttr>=0.62?0.5:ttr<0.5?-0.5:0;
+ l+= (avg>=13&&avg<=28&&sd>=5)?0.5:0;
+ const errTot=errs.length+spell.length;
+ l-= errTot>=10?2:errTot>=6?1.5:errTot>=3?1:errTot>=1?0.5:0;
+ if(repeated.length>=3)l-=0.5;
+ if(n<120)l=Math.min(l,1); else if(n<180)l=Math.min(l,2);
+ R.crit.l=clamp(l);
+ if(advN>=5)R.pos.l.push('Good range of vocabulary ('+advN+' C1-level words/phrases), e.g. '+adv.slice(0,8).map(x=>x.p).join(', ')+'.');
+ if(advN<9)R.neg.l.push('Use more precise, less common vocabulary and collocations (e.g. invaluable, foster, broaden your horizons, in the long run).');
+ if(structs.length)R.pos.l.push('Complex structures detected: '+structs.join(', ')+'.');
+ if(structs.length<3)R.neg.l.push('Show more grammatical range: try an inversion (Not only…), a cleft sentence (What really matters is…), or a hypothetical structure (Were students to…).');
+ if(errs.length)R.neg.l.push('Possible grammar/usage errors: '+errs.slice(0,8).map(e=>'“'+e.t+'” ('+e.msg+')').join('; ')+'.');
+ if(spell.length)R.neg.l.push('Spelling: '+spell.slice(0,10).map(s=>s.t+' → '+s.fix).join(', ')+'.');
+ if(amSp.length)R.neg.l.push('Use British spelling: '+[...new Set(amSp)].join(', ')+'.');
+ if(!errTot)R.pos.l.push('No common grammar or spelling errors detected.');
+ if(repeated.length)R.neg.l.push('Repeated words: '+repeated.slice(0,5).join(', ')+'. Use synonyms or reference words.');
+ if(sd<4&&S.length>5)R.neg.l.push('Vary your sentence length – mix short, punchy sentences with longer, complex ones.');
+ // highlight marks
+ let caF=R.crit.caPre;delete R.crit.caPre;if(structs.length<2&&advN<9){caF=Math.min(caF,3);R.neg.ca.push('To fully engage the reader at C1, express complex ideas with more varied language and structures.');}R.crit.ca=clamp(caF);
+ if(n>=100){['c','ca','o','l'].forEach(k=>{if(R.crit[k]<1)R.crit[k]=1;});}
+ R.marks={linkers:Object.keys(lk),vocab:adv.map(x=>x.p),informal:informal.map(x=>x.p),contr:[...new Set(contr.map(x=>x.toLowerCase()))],errs:errs.map(e=>e.t),spell:spell.map(s=>s.t).concat(amSp),rep:repeated.slice(0,5)};
+ R.detail={covered:covered.map(x=>x.k),distinct,structs,advN,ttr:+ttr.toFixed(2),avg:+avg.toFixed(1),errTot};
+ return R;
+}
+function highlight(text,M){
+ let h=esc(text);
+ const mk=(arr,cls,word)=>{[...new Set(arr)].filter(Boolean).sort((a,b)=>b.length-a.length).forEach(p=>{const pe=esc(p).replace(/[-\/\\^$*+?.()|[\]{}]/g,'\\$&').replace(/ /g,'\\s+');const re=new RegExp((word?'\\b':'')+'('+pe+')'+(word?'\\b':'')+'(?![^<]*>)','gi');h=h.replace(re,'<mark class="'+cls+'">$1</mark>');});};
+ mk(M.spell,'h-err',true);mk(M.errs,'h-err',false);mk(M.contr,'h-inf',false);mk(M.informal,'h-inf',true);mk(M.linkers,'h-link',true);mk(M.vocab,'h-voc',true);mk(M.rep,'h-rep',true);
+ return h.split(/\n+/).filter(s=>s.trim()).map(p=>'<p>'+p+'</p>').join('');
+}
+return {analyse,highlight,count,paragraphs};
+})();
+</script>
+<script>
+"use strict";
+{
+const KEY='cae_final_writing_v1',PIN='2026',LIMIT=45*60*1000,WARN=40*60*1000;
+const TASK=`<p>Your class has recently discussed <b>how students can keep improving their English after their course has finished</b>. You have made the notes below:</p>
+<div class="notes"><b>Ways to keep improving your English after the course ends:</b><ul><li>online resources</li><li>travel and exchanges</li><li>reading and watching series</li></ul>
+<b>Some opinions expressed in the discussion:</b><ul><li><q>There are thousands of free apps and websites – you just need discipline.</q></li><li><q>Nothing beats living in another country, even for a short time.</q></li><li><q>Watching series in English is learning without realising it.</q></li></ul></div>
+<p>Write an <b>essay</b> discussing <b>two</b> of the methods in your notes. You should <b>explain which method is more effective</b> for keeping up your English, giving reasons in support of your answer.</p>
+<p>You may, if you wish, make use of the opinions expressed in the discussion, but you should use your own words as far as possible.</p>
+<p><b>Write your answer in 220–260 words in an appropriate style.</b> Time: <b>45 minutes</b>.</p>`;
+let S=load()||fresh();
+function fresh(){return{name:'',started:null,text:'',log:[],graded:false,gradedAt:null,result:null,elapsedAtGrade:null};}
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const now=()=>Date.now();
+const hm=ts=>new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const mmss=ms=>{const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),2400);}
+function elapsed(){if(!S.started)return 0;return (S.graded?S.gradedAt:now())-S.started;}
+function timePenalty(ms){if(ms<=LIMIT)return 0;return Math.min(5,Math.ceil((ms-LIMIT)/(5*60*1000)));}
+function lengthAdj(n){if(n<180)return 2;if(n<220)return 1;if(n>300)return 1;return 0;}
+
+/* integrity */
+let hiddenAt=null,printing=0;
+function logEv(type,detail){if(!S.started||S.graded)return;S.log.push({t:now(),type,detail:detail||''});save();}
+document.addEventListener('visibilitychange',()=>{if(!S.started||S.graded||now()-printing<90000)return;if(document.hidden)hiddenAt=now();else if(hiddenAt){logEv('left',Math.round((now()-hiddenAt)/1000)+' s away');hiddenAt=null;toast('⚠️ Leaving the app is recorded in your report');}});
+window.addEventListener('pagehide',()=>{if(S.started&&!S.graded){S.log.push({t:now(),type:'left',detail:'page closed/reloaded'});save();}});
+document.addEventListener('paste',e=>{if(!S.started||S.graded)return;e.preventDefault();logEv('paste','tried to paste text');toast('⚠️ Pasting is not allowed – it is recorded in your report');});
+document.addEventListener('drop',e=>{if(S.started&&!S.graded){e.preventDefault();logEv('paste','tried to drop text');}});
+document.addEventListener('copy',()=>logEv('copy','copied text'));
+
+/* clock */
+let tick=null;
+function startClock(){clearInterval(tick);const f=()=>{const ms=elapsed();const c=$('#clock');c.textContent=(ms>LIMIT?'+':'')+mmss(ms>LIMIT?ms-LIMIT:ms);c.className=ms>LIMIT?'over':ms>WARN?'warn':'';c.title=ms>LIMIT?'Time is over: penalty applies':'';
+ const pe=$('#penInfo');if(pe){const p=timePenalty(ms);pe.innerHTML=ms>LIMIT?`<span class="red">⏰ 45 minutes are over: −${p} point${p>1?'s':''} (1 point per 5 extra minutes, max −5)</span>`:ms>WARN?`<span style="color:#b45309;font-weight:800">⏳ Less than ${Math.ceil((LIMIT-ms)/60000)} minutes left</span>`:'';}};f();tick=setInterval(f,1000);}
+
+/* screens */
+function renderStart(){
+ $('#top').classList.add('hidden');
+ $('#main').innerHTML=`<div class="card" style="text-align:center;background:linear-gradient(160deg,#5a1d43,#a0346b 60%,#ff6b4a);color:#fff;border:0"><div style="font-size:46px">✍️</div><h1>End-of-year Challenge</h1><div style="font-weight:700;font-size:18px">C1 Advanced · Writing Part 1 · Essay</div><div style="opacity:.9">Ready for C1 Advanced · Units 1–8</div></div>
+ <div class="card"><h2>Before you start</h2><ul class="tight"><li>You have <b>45 minutes</b>. The clock starts when you press Start.</li><li>After 45 minutes you can keep writing, but you lose <b>1 point (out of 20) for every 5 extra minutes</b> (max −5).</li><li>Write <b>220–260 words</b>. The word counter helps you. Very short or very long essays lose points.</li><li>Press <b>Enter</b> to start a new paragraph.</li><li><b>Pasting is blocked</b>. Leaving the app is recorded in your report.</li><li>When you finish, press <b>✅ Check and grade my writing</b> to get your score with the Cambridge criteria. Then press <b>📄 Report</b> and send the PDF to your teacher.</li></ul>
+ <label class="f" for="nm">Full name</label><input class="tin" id="nm" placeholder="Name and surname" autocomplete="name" value="${esc(S.name)}"><div style="height:14px"></div><button class="btn hot big" id="goB">Start – the clock starts now ⏱</button></div>
+ <div style="text-align:center"><button class="btn sec2" id="teachStart">🔒 Teacher</button></div>`;
+ $('#goB').onclick=()=>{const n=$('#nm').value.trim();if(n.split(/\s+/).length<2){toast('Please write your name and surname');$('#nm').focus();return;}S.name=n;S.started=now();save();enter();};
+ $('#teachStart').onclick=teacher;
+}
+function enter(){$('#top').classList.remove('hidden');$('#who').textContent=S.name;startClock();if(S.graded)showResult();else renderWrite();}
+function renderWrite(){
+ $('#main').innerHTML=`<div class="card task"><span class="badge">Writing Part 1</span><details class="tk" open><summary>📝 Essay task (tap to hide/show)</summary><div style="margin-top:8px">${TASK}</div></details></div>
+ <div class="card"><h3>Your essay</h3><textarea id="ta" spellcheck="false" autocorrect="off" autocapitalize="sentences" placeholder="Title (optional)&#10;&#10;Introduction…&#10;&#10;Paragraph 1…&#10;&#10;Paragraph 2…&#10;&#10;Conclusion…">${esc(S.text)}</textarea>
+ <div class="wc"><span><span class="wcn" id="wcn">0</span> words <span class="hint">· target 220–260</span></span><span class="hint" id="pc"></span></div><div id="penInfo" style="margin-top:6px;font-size:14px"></div></div>
+ <button class="btn hot big" id="gradeB">✅ Check and grade my writing</button>
+ <p class="hint" style="text-align:center">You can only grade once – read your essay carefully first.</p>`;
+ const ta=$('#ta');const upd=()=>{const n=G.count(ta.value);const e=$('#wcn');e.textContent=n;e.className='wcn '+(n<220?'low':n>260?'high':'ok');$('#pc').textContent=G.paragraphs(ta.value).length+' paragraph(s)';};
+ let svT=null;ta.addEventListener('input',()=>{S.text=ta.value;upd();clearTimeout(svT);svT=setTimeout(save,300);});
+ ta.addEventListener('beforeinput',e=>{if(e.inputType==='insertFromPaste'||e.inputType==='insertFromDrop'){e.preventDefault();logEv('paste','tried to paste text');toast('⚠️ Pasting is not allowed – it is recorded in your report');}});
+ upd();startClock();
+ $('#gradeB').onclick=askGrade;
+}
+$('#taskBtn').onclick=()=>modal(`<h2>📝 Task</h2><div class="task">${TASK}</div><div class="nav"><span></span><button class="btn sec2" id="mNo">Close</button></div>`,()=>$('#mNo').onclick=closeModal);
+
+/* modal */
+function modal(html,cb){$('#mbox').innerHTML=html;$('#modal').classList.remove('hidden');if(cb)cb();}
+function closeModal(){$('#modal').classList.add('hidden');}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+
+function askGrade(){const n=G.count(S.text);
+ if(n<40){toast('Write your essay first (at least 40 words).');return;}
+ const ms=elapsed();const tp=timePenalty(ms);
+ modal(`<h2>Check and grade?</h2><p>Words: <b>${n}</b>${n<220||n>260?' <span class="red">(outside 220–260)</span>':''}<br>Paragraphs: <b>${G.paragraphs(S.text).length}</b><br>Time: <b>${mmss(ms)}</b>${tp?` <span class="red">(−${tp} for time)</span>`:''}</p><p>After grading, your essay will be <b>locked</b>.</p><div class="nav"><button class="btn sec2" id="mNo">Keep writing</button><button class="btn hot" id="mYes">Yes, grade it</button></div>`,()=>{$('#mNo').onclick=closeModal;$('#mYes').onclick=doGrade;});}
+function doGrade(){S.graded=true;S.gradedAt=now();S.elapsedAtGrade=S.gradedAt-S.started;S.result=G.analyse(S.text);save();closeModal();showResult();window.scrollTo(0,0);}
+
+/* results */
+const CRIT=[['c','Content'],['ca','Communicative Achievement'],['o','Organisation'],['l','Language']];
+function bandOf(sc){const p=sc/20;if(p>=0.8)return{c:'b-c2',t:'Above C1 – C2 range',es:'por encima del C1 (rango C2)'};if(p>=0.6)return{c:'b-c1',t:'Within the C1 band',es:'dentro de la banda C1'};if(p>=0.4)return{c:'b-b2',t:'B2 level',es:'nivel B2'};if(p>=0.25)return{c:'b-b1',t:'B1 level',es:'nivel B1'};return{c:'b-b1',t:'Below B1',es:'por debajo de B1'};}
+function critBand(v){return v>=5?'C2':v>=3?'C1':v>=1?'B2':'below B2';}
+function totals(){const R=S.result;const raw=CRIT.reduce((s,[k])=>s+R.crit[k],0);const la=lengthAdj(R.n);const tp=timePenalty(S.elapsedAtGrade);const fin=Math.max(0,raw-la-tp);return{R,raw,la,tp,fin,b:bandOf(fin)};}
+function scale(f){const pts=[[0,122],[5,142],[8,160],[12,180],[16,200],[20,210]];for(let i=1;i<pts.length;i++){if(f<=pts[i][0]){const[a,b]=pts[i-1],[c,d]=pts[i];return Math.round(b+(f-a)*(d-b)/(c-a));}}return 210;}
+const LEG=`<div class="legend"><span><i class="h-link"></i>linkers</span><span><i class="h-voc"></i>C1 vocabulary</span><span><i class="h-inf"></i>informal / contraction</span><span><i class="h-err"></i>possible error</span><span><i class="h-rep"></i>repeated word</span></div>`;
+function showResult(){const T=totals(),R=T.R;
+ let h=`<div class="card" style="text-align:center"><h1>🏆 Your writing feedback, ${esc(S.name.split(' ')[0])}</h1><div class="big-score">${T.fin}<span style="font-size:20px;color:var(--muted)"> / 20</span></div><div style="margin:8px 0"><span class="band ${T.b.c}">${T.b.t}</span></div><div>Estimated Cambridge English Scale: <b>${scale(T.fin)}</b></div>
+ <table class="sc">${CRIT.map(([k,n])=>`<tr><td>${n}</td><td class="r">${R.crit[k]} / 5 <small style="color:var(--muted)">(${critBand(R.crit[k])})</small></td></tr>`).join('')}
+ <tr><td>Length (${R.n} words)</td><td class="r ${T.la?'red':''}">${T.la?'−'+T.la:'0'}</td></tr><tr><td>Time (${mmss(S.elapsedAtGrade)})</td><td class="r ${T.tp?'red':''}">${T.tp?'−'+T.tp:'0'}</td></tr></table>
+ <div class="hint">Automatic estimate based on the Cambridge C1 Advanced writing criteria. Your teacher will confirm your final mark.</div>
+ <button class="btn hot big" style="margin-top:12px" id="pdfB">📄 Save / print my report (PDF)</button></div>`;
+ CRIT.forEach(([k,n])=>{const v=R.crit[k];const col=v>=5?'#12a36b':v>=3?'#2f86d6':v>=2?'#f59e0b':'#e0344b';h+=`<div class="card"><div style="display:flex;justify-content:space-between"><b>${n}</b><b>${v}/5</b></div><div class="pbar"><i style="width:${v*20}%;background:${col}"></i></div>${R.pos[k].map(x=>`<div><span class="pos">✔</span> ${esc(x)}</div>`).join('')}${R.neg[k].map(x=>`<div><span class="neg">✘</span> ${esc(x)}</div>`).join('')}</div>`;});
+ h+=`<div class="card"><h3>Your essay, marked</h3>${LEG}<div class="essay">${G.highlight(S.text,R.marks)}</div></div>`;
+ h+=`<div class="card"><h3>📌 Comentario para la familia</h3><p>${esc(parentText(T))}</p></div>`;
+ $('#main').innerHTML=h;$('#pdfB').onclick=printReport;}
+function parentText(T){const R=T.R;const first=S.name.split(' ')[0];const es={c:'el contenido (responder a todas las partes de la consigna)',ca:'el registro y la adecuación al tipo de texto',o:'la organización (párrafos y conectores)',l:'el vocabulario y la gramática'};
+ const strong=CRIT.filter(([k])=>R.crit[k]>=3).map(([k])=>es[k]),weak=CRIT.filter(([k])=>R.crit[k]<3).map(([k])=>es[k]);
+ let t=`${first} escribió un essay (C1 Advanced, Writing Part 1) de ${R.n} palabras en ${mmss(S.elapsedAtGrade)} minutos y obtuvo ${T.fin} de 20 puntos según una corrección automática con los criterios Cambridge (${T.b.es}). `;
+ t+=strong.length?`Se destaca en ${lst(strong)}. `:'';
+ t+=weak.length?`Necesita seguir trabajando ${lst(weak)}. `:'Mostró un buen desempeño en todos los criterios. ';
+ if(T.tp)t+=`Se descontaron ${T.tp} punto(s) por superar los 45 minutos. `;
+ if(T.la)t+=`Se descontaron ${T.la} punto(s) por la extensión del texto (se piden 220–260 palabras). `;
+ t+='La nota es una estimación; el profesor confirmará la calificación final.';return t;}
+function lst(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];}
+
+/* report */
+function printReport(){
+ const leaves=S.log.filter(x=>x.type==='left'),pastes=S.log.filter(x=>x.type==='paste'||x.type==='copy');
+ const ms=S.graded?S.elapsedAtGrade:elapsed();const tp=timePenalty(ms);
+ let h=`<h1>C1 Advanced · Writing Part 1 (Essay) – End-of-year Challenge</h1>
+ <div class="pp"><b>Student:</b> ${esc(S.name)} &nbsp; <b>Date:</b> ${new Date().toLocaleDateString('en-GB')} &nbsp; <b>Started:</b> ${S.started?hm(S.started):'-'} &nbsp; <b>Graded:</b> ${S.gradedAt?hm(S.gradedAt):'<span class="red">NOT GRADED YET (report printed while writing)</span>'}<br><b>Time used:</b> ${ms>LIMIT?`<span class="red">${mmss(ms)} – ${mmss(ms-LIMIT)} over the 45-minute limit → −${tp} point(s)</span>`:mmss(ms)+' (within 45 minutes)'} &nbsp; <b>Words:</b> ${G.count(S.text)} &nbsp; <b>Paragraphs:</b> ${G.paragraphs(S.text).length}</div>
+ <div class="pp"><b>Integrity log</b><br>${leaves.length?`<span class="red">⚠ Left the app ${leaves.length} time(s): ${leaves.map(x=>hm(x.t)+' ('+x.detail+')').join('; ')}</span>`:'✔ Did not leave the app while writing.'}<br>${pastes.length?`<span class="red">⚠ Copy/paste attempts: ${pastes.length} – ${pastes.map(x=>hm(x.t)+' '+x.detail).join('; ')}</span>`:'✔ No copy and paste detected.'}</div>`;
+ if(S.graded){const T=totals(),R=T.R;
+  h+=`<div class="pp"><b>Final score: ${T.fin}/20</b> · ${T.b.t} · Estimated Cambridge English Scale ${scale(T.fin)}<table style="margin-top:6px"><tr><th>Criterion</th><th>Score</th><th>Feedback</th></tr>${CRIT.map(([k,n])=>`<tr><td>${n}</td><td>${R.crit[k]}/5</td><td>${R.pos[k].map(x=>'✔ '+esc(x)).join('<br>')}${R.pos[k].length&&R.neg[k].length?'<br>':''}${R.neg[k].map(x=>'✘ '+esc(x)).join('<br>')}</td></tr>`).join('')}
+  <tr><td>Length</td><td class="${T.la?'red':''}">${T.la?'−'+T.la:'0'}</td><td>${R.n} words (target 220–260)</td></tr><tr><td>Time</td><td class="${T.tp?'red':''}">${T.tp?'−'+T.tp:'0'}</td><td>${mmss(S.elapsedAtGrade)} (limit 45:00; −1 per 5 extra minutes)</td></tr></table></div>
+  <div class="pp"><b>Essay (colour-coded)</b>${LEG}<div class="essay">${G.highlight(S.text,R.marks)}</div></div>
+  <div class="pp"><b>Comentario para la familia</b><br>${esc(parentText(T))}</div>`;}
+ else h+=`<div class="pp"><b>Essay (not graded yet)</b><div class="essay">${esc(S.text).split(/\n+/).filter(s=>s.trim()).map(p=>'<p>'+p+'</p>').join('')}</div></div>`;
+ h+=`<p style="font-size:10px;color:#666">Automatic estimate based on the Cambridge English C1 Advanced writing assessment scale (Content, Communicative Achievement, Organisation, Language: 0–5 each). Teacher: Mr Richard Candia.</p>`;
+ $('#printArea').innerHTML=h;printing=now();hiddenAt=null;
+ setTimeout(()=>{try{window.print();}catch(e){toast('Open this page in Chrome or Safari to save the PDF');}},150);}
+$('#repBtn').onclick=()=>{if(!S.graded){modal(`<h2>Report</h2><p>You haven’t graded your essay yet. The report will include your text, but no score.</p><div class="nav"><button class="btn sec2" id="mNo">Back</button><button class="btn" id="mYes">Print anyway</button></div>`,()=>{$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{closeModal();printReport();};});}else printReport();};
+
+/* teacher */
+function teacher(){modal(`<h2>🔒 Teacher</h2><input class="tin" id="pin" type="password" inputmode="numeric" placeholder="PIN"><div class="nav" style="margin-top:12px"><button class="btn sec2" id="mNo">Close</button><button class="btn" id="mYes">Enter</button></div>`,()=>{$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{if($('#pin').value!==PIN){toast('Wrong PIN');return;}teacherPanel();};});}
+function teacherPanel(){modal(`<h2>Teacher panel</h2><button class="btn hot big" id="rst">🔄 New student (reset this device)</button><div style="height:10px"></div><button class="btn sec2 big" id="tpr">📄 Print this student’s report</button><div class="nav" style="margin-top:12px"><span></span><button class="btn sec2" id="mNo">Close</button></div>`,()=>{
+ $('#mNo').onclick=closeModal;$('#tpr').onclick=()=>{closeModal();printReport();};$('#rst').onclick=()=>{S=fresh();save();clearInterval(tick);closeModal();renderStart();toast('Ready for a new student');};});}
+$('#teachBtn').onclick=teacher;
+
+if(S.started)enter();else renderStart();
+window.__w={get S(){return S;},timePenalty,lengthAdj,totals};
+}
+</script>
+</body>
+</html>
