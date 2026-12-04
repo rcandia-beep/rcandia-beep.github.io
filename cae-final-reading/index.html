@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b2a8f">
+<title>C1 Advanced · Reading and Use of English · Final Challenge</title>
+<style>
+:root{--ink:#1d1b3a;--muted:#5d5a7a;--bg:#f4f2ff;--card:#fff;--pri:#5b3df5;--pri2:#ff6b4a;--ok:#12a36b;--bad:#e0344b;--warn:#f5a524;--line:#e3def8;--hl:#fff4c7}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:700;touch-action:manipulation}
+input,select{font:inherit}
+.hidden{display:none!important}
+/* top bar */
+#top{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#3b2a8f,#5b3df5);color:#fff;padding:8px 10px calc(8px) 10px;padding-top:max(8px,env(safe-area-inset-top));box-shadow:0 3px 12px rgba(0,0,0,.18)}
+#top .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#top .ttl{font-weight:800;font-size:14px;flex:1;min-width:120px;line-height:1.15}
+#top .ttl small{display:block;font-weight:500;opacity:.85;font-size:12px}
+.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 9px;font-weight:700;font-size:13px;white-space:nowrap}
+.tbtn{background:#fff;color:#3b2a8f;padding:7px 10px;font-size:13px;border-radius:10px;flex:1 1 auto}
+#teachBtn{flex:0 0 auto}
+.tbtn.alt{background:var(--warn);color:#2a1d00}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 2px;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:rgba(255,255,255,.14);color:#fff;padding:6px 10px;border-radius:10px;font-size:14px;position:relative}
+.tab.on{background:#fff;color:#3b2a8f}
+.tab .dot{display:inline-block;min-width:22px;margin-left:6px;font-size:11px;background:rgba(0,0,0,.18);border-radius:8px;padding:1px 5px}
+.tab.on .dot{background:#ece8ff}
+.tab.done .dot{background:var(--ok);color:#fff}
+main{max-width:860px;margin:0 auto;padding:14px 12px 140px}
+.card{background:var(--card);border-radius:18px;padding:18px 16px;margin:0 0 16px;box-shadow:0 4px 18px rgba(59,42,143,.08);border:1px solid var(--line)}
+h1{font-size:24px;margin:.2em 0 .4em;line-height:1.2}
+h2{font-size:20px;margin:.1em 0 .5em;color:#3b2a8f}
+h3{font-size:17px;margin:.2em 0 .5em}
+.badge{display:inline-block;background:#ffe3dc;color:#b2341a;font-weight:800;border-radius:8px;padding:2px 8px;font-size:12px;letter-spacing:.3px}
+.instr{background:#f0ecff;border-left:5px solid var(--pri);padding:10px 12px;border-radius:10px;font-size:15px}
+.text p{margin:0 0 12px}
+.text h3{text-align:center;color:#3b2a8f}
+.gapnum{display:inline-block;background:var(--pri);color:#fff;font-weight:800;border-radius:6px;padding:0 6px;font-size:13px;margin-right:3px}
+.gin{border:2px solid #b9adf8;border-radius:8px;padding:5px 7px;width:9.5em;max-width:62vw;background:#fbfaff;text-transform:uppercase;font-weight:700;color:#2b1d8f}
+.gin:focus,.gsel:focus{outline:3px solid #ffb199;border-color:var(--pri2)}
+.gsel{border:2px solid #b9adf8;border-radius:8px;padding:5px 4px;background:#fbfaff;font-weight:700;color:#2b1d8f;max-width:70vw}
+.stem{display:inline-block;font-size:12px;font-weight:800;color:#b2341a;background:#ffe3dc;border-radius:6px;padding:0 5px;margin-left:3px}
+.filled{background:#eafaf2!important;border-color:#55c79a!important}
+.q{border-top:1px dashed var(--line);padding:12px 0}
+.q:first-child{border-top:0}
+.qt{font-weight:700;margin-bottom:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);border-radius:12px;margin:6px 0;background:#fff;cursor:pointer}
+.opt input{margin-top:4px;transform:scale(1.25)}
+.opt.sel{border-color:var(--pri);background:#f3f0ff}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lb{min-width:44px;height:44px;padding:0;background:#efeaff;color:#3b2a8f;border:2px solid #d9d0ff}
+.lb.sel{background:var(--pri);color:#fff;border-color:var(--pri)}
+.sec{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fffdf7}
+.sec b.L{display:inline-block;background:var(--pri2);color:#fff;border-radius:8px;padding:0 8px;margin-right:6px}
+.gapbox{border:2px dashed var(--pri);border-radius:12px;padding:10px;margin:8px 0 14px;background:#f7f5ff;text-align:center}
+.kwt{border:2px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.kw{display:inline-block;background:#3b2a8f;color:#fff;font-weight:800;border-radius:8px;padding:2px 10px;letter-spacing:.5px;margin:6px 0}
+.kin{width:100%;border:2px solid #b9adf8;border-radius:10px;padding:10px;text-transform:uppercase;font-weight:700;color:#2b1d8f;margin:6px 0;background:#fbfaff}
+.wc{font-size:12px;color:var(--muted)}
+.wc.bad{color:var(--bad);font-weight:700}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:8px}
+.btn{background:var(--pri);color:#fff}
+.btn.sec2{background:#e9e4ff;color:#3b2a8f}
+.btn.hot{background:linear-gradient(90deg,#ff6b4a,#ff3d77);color:#fff}
+.btn.big{font-size:18px;padding:14px 18px;width:100%}
+label.f{display:block;font-weight:700;margin:10px 0 4px}
+.tin{width:100%;border:2px solid #cfc6fb;border-radius:12px;padding:12px;font-size:17px}
+ul.tight{margin:6px 0;padding-left:20px}
+/* feedback */
+.pbar{height:12px;border-radius:999px;background:#eee;overflow:hidden;margin:6px 0}
+.pbar i{display:block;height:100%;border-radius:999px}
+.fbpart{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.band{display:inline-block;border-radius:8px;padding:2px 8px;font-weight:800;font-size:13px}
+.b-c2{background:#d7f5e8;color:#0b6b45}.b-c1{background:#dff2ff;color:#0b4f80}.b-b2{background:#fff1cf;color:#7a5200}.b-b1{background:#ffe0e4;color:#8f1427}
+.pos{color:var(--ok);font-weight:700}.neg{color:var(--bad);font-weight:700}
+.alert{background:#ffe7ea;border:2px solid var(--bad);color:#8f1427;border-radius:12px;padding:10px 12px;font-weight:700}
+.big-score{font-size:42px;font-weight:900;color:#3b2a8f;line-height:1}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(20,14,60,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+#modal .box{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:18px;max-height:88vh;overflow:auto}
+#breakScreen{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,#3b2a8f,#ff6b4a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#breakScreen .t{font-size:56px;font-weight:900}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:#1d1b3a;color:#fff;padding:10px 16px;border-radius:12px;z-index:70;font-weight:700;max-width:80vw;text-align:center}
+#printArea{display:none}
+@media (min-width:700px){body{font-size:17px}.gin{width:11em}}
+@media print{
+ body{background:#fff}
+ #top,main,#modal,#toast,#breakScreen{display:none!important}
+ #printArea{display:block!important;font-size:12px;color:#000}
+ #printArea h1{font-size:20px}
+ #printArea .pp{border:1px solid #bbb;border-radius:8px;padding:8px;margin:8px 0;page-break-inside:avoid}
+ #printArea table{border-collapse:collapse;width:100%}
+ #printArea td,#printArea th{border:1px solid #bbb;padding:3px 5px;text-align:left;font-size:11px}
+ .red{color:#d00000!important;font-weight:700}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header id="top" class="hidden">
+ <div class="row">
+  <div class="ttl">C1 Advanced · Reading &amp; Use of English<small id="who"></small></div>
+  <span class="chip" id="clock">⏱ 00:00</span>
+  <span class="chip" id="prog">0/56</span>
+ </div>
+ <div class="row" style="margin-top:6px;flex-wrap:nowrap;gap:6px">
+  <button class="tbtn alt" id="breakBtn">☕ Break</button>
+  <button class="tbtn" id="repBtn">📄 Report</button>
+  <button class="tbtn" id="finBtn">🏁 Finish</button>
+  <button class="tbtn" id="teachBtn" aria-label="Teacher" title="Teacher">🔒</button>
+ </div>
+ <nav id="tabs"></nav>
+</header>
+
+<main id="main"></main>
+
+<div id="modal" class="hidden"><div class="box" id="mbox"></div></div>
+<div id="breakScreen" class="hidden">
+ <div style="font-size:64px">☕</div>
+ <h1>Break time</h1>
+ <p>Your answers are saved and the clock is paused.<br>Leaving the app now does not count against you.</p>
+ <div class="t" id="breakClock">00:00</div>
+ <p style="opacity:.85">break time so far</p>
+ <button class="btn big" style="background:#fff;color:#3b2a8f;max-width:320px;margin-top:16px" id="resumeBtn">▶ Back to the test</button>
+</div>
+<div id="toast" class="hidden"></div>
+<div id="printArea"></div>
+
+<script>
+const PARTS = [
+{ id:1, title:"Part 1 · Multiple-choice cloze", unit:"Unit 5", marks:1, type:"mcc",
+  instr:"For questions 1–8, read the text below and decide which answer (A, B, C or D) best fits each gap. There is an example at the beginning (0).",
+  heading:"Does social media make you lonely?",
+  text:"Since the phenomenon of social media began, one of its primary functions has been to keep in (0) <b>touch</b> with friends or relatives. Indeed, the majority of users would probably claim that without social media, they would have {1} up trying to stay connected with everyone they know, some of {2} may live far away.\n\nHowever, there seems to be a growing number of people who seem to feel lonely in today’s society, partly due to a greater {3} to use social media.\n\nOne reason may be that people are using social media at the expense of building and {4} close relationships with people. When we use social media, we aren’t {5} ourselves to ourselves. Instead, we give ourselves the {6} of being connected with people, even though it might be quite a shallow experience compared with real-life encounters.\n\nAnother reason may be that certain social media sites encourage people to {7} forward an idealised and heavily edited version of their own lives. We might be tempted to compare our own existences to those we see online. It is {8} that we often feel inadequate or that we are somehow missing out.",
+  options:{1:["turned","taken","given","held"],2:["whom","them","who","these"],3:["trend","tendency","habit","custom"],4:["supporting","conserving","keeping","maintaining"],5:["having","making","holding","keeping"],6:["vision","illusion","trick","imagination"],7:["take","make","put","get"],8:["then","such","this","so"]},
+  key:{1:"C",2:"A",3:"B",4:"D",5:"D",6:"B",7:"C",8:"A"},
+  focus:{1:"phrasal verb meaning ‘stop trying’",2:"relative pronoun after ‘some of’",3:"noun + to-infinitive (a natural inclination)",4:"verb collocating with ‘relationships’",5:"fixed expression ‘… yourself to yourself’",6:"noun meaning ‘a false impression’",7:"phrasal verb ‘… forward an idea/image’",8:"emphatic structure ‘It is … that…’"}
+},
+{ id:2, title:"Part 2 · Open cloze", unit:"Unit 3", marks:1, type:"open",
+  instr:"For questions 1–8, read the text below and think of the word which best fits each gap. Use only one word in each gap. There is an example at the beginning (0). Write your answers IN CAPITAL LETTERS.",
+  heading:"Reducing screen time",
+  text:"In the 21st century, there (0) <b>HAS</b> been growing concern about the pervasive influence of technology. Certainly, over {1} past few years, most children and teens have spent a larger proportion of their free time on social media, binging TV shows and gaming. So much so that {2} have become an integral part of everyday life, thereby adding to their screen time considerably.\n\nParents probably need to step {3} and monitor the screen time of their children. Furthermore, educators should insist on giving hands-on creative assignments and emphasis must be laid {4} using hybrid models to impart the lessons. To instil the habit {5} using pen and paper, educators can ask learners to maintain handwritten notes and submit scanned documents. Educators, parents and learners should collaborate to {6} an eye on when it is time to switch off and take a break.\n\nIt’s not just young people, though. We all need to find and maintain a balance between on-screen and off-screen time. We must expect that some part of the day will involve {7} in front of a screen, but it is essential for physical and mental health that it is not the majority of our waking hours! To help the brain unwind, it’s recommended to stay in touch with creative pursuits, {8} as sketching, painting, playing music and so on.",
+  key:{1:["THE"],2:["THEY"],3:["IN","UP"],4:["ON","UPON"],5:["OF"],6:["KEEP"],7:["BEING"],8:["SUCH"]},
+  focus:{1:"article in a time expression",2:"pronoun referring back to activities",3:"phrasal verb ‘step …’ (intervene)",4:"dependent preposition after ‘emphasis (laid)’",5:"preposition after ‘the habit’",6:"verb collocation ‘… an eye on’",7:"-ing form after ‘involve’",8:"linker introducing examples"}
+},
+{ id:3, title:"Part 3 · Word formation", unit:"Unit 6", marks:1, type:"wf",
+  instr:"For questions 1–8, read the text below. Use the word given in capitals to form a word that fits in the gap. There is an example at the beginning (0). Write your answers IN CAPITAL LETTERS.",
+  heading:"Are ‘emoji’ dumbing us down?",
+  text:"Are emoji just silly little pictures that add little meaning to written (0) <b>COMMUNICATION</b>? Or do they add a {1} that conventional language simply can’t convey?\n\nThey first made their {2} in the 1990s, when an employee of a Japanese mobile network began working on an idea that he thought might encourage the {3} of teenagers on the network. He and his team created 176 characters that took {4} from manga art and made them available for use in SMS messages.\n\nThey were an immediate hit. Only in Japan, perhaps, would these become {5} quite so quickly, but they have now spread all across the world.\n\nNot only do emoji allow us to put more feeling into written {6} in a brief amount of space, they also allow us to engage a part of our brain which uses visual and {7} thinking. They provide the potential to bridge language barriers. Whereas vocabulary or characters from another language may be {8} to many, emoji can be understood by almost everyone.",
+  stems:{1:"RICH",2:"APPEAR",3:"PARTICIPATE",4:"INSPIRE",5:"FASHION",6:"CORRESPOND",7:"SYMBOL",8:"COMPREHEND"},
+  key:{1:["RICHNESS"],2:["APPEARANCE"],3:["PARTICIPATION"],4:["INSPIRATION"],5:["FASHIONABLE"],6:["CORRESPONDENCE"],7:["SYMBOLIC"],8:["INCOMPREHENSIBLE"]},
+  focus:{1:"abstract noun from an adjective",2:"noun suffix after a verb",3:"noun suffix after a verb",4:"noun suffix after a verb",5:"adjective suffix",6:"noun suffix (watch the spelling)",7:"adjective suffix",8:"negative prefix + adjective (two changes)"}
+},
+{ id:4, title:"Part 4 · Key word transformation", unit:"Units 2 & 4", marks:2, type:"kwt",
+  instr:"For questions 1–6, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between three and six words, including the word given. Write the missing words IN CAPITAL LETTERS.",
+  example:{s:"It isn’t clear to me why I have to read every page of this report.",w:"SEE",b:"I",a:"DON’T SEE THE POINT OF READING",e:"every page of this report."},
+  items:{
+   1:{s:"A recent fall in the number of customers has led to a decrease in profits.",w:"DOWNTURN",b:"Because there",e:"customer numbers, profits have decreased."},
+   2:{s:"We all noticed that Bea’s piano skills were improving, but then she broke her arm and had to stop practising.",w:"IMPROVEMENT",b:"Everyone noticed that there",e:"in Bea’s ability to play the piano before she broke her arm."},
+   3:{s:"The new airport has dramatically changed the city’s economic situation.",w:"BROUGHT",b:"The new airport",e:"to the city’s economy."},
+   4:{s:"If I were you, I’d try applying for a number of jobs.",w:"ADVANTAGE",b:"It’s",e:"for more than one job at the same time."},
+   5:{s:"Even though we have all worked hard, there has been no noticeable improvement.",w:"BAD",b:"Despite all our efforts, things are just",e:"before."},
+   6:{s:"I’ve never worked with someone as reliable as Jack.",w:"MOST",b:"Jack is",e:"person I’ve ever worked with."}},
+  key:{1:["HAS BEEN A DOWNTURN IN","WAS A DOWNTURN IN","HAD BEEN A DOWNTURN IN","HAS BEEN A RECENT DOWNTURN IN","WAS A RECENT DOWNTURN IN"],
+       2:["HAD BEEN AN IMPROVEMENT","WAS AN IMPROVEMENT","HAD BEEN SOME IMPROVEMENT","WAS SOME IMPROVEMENT"],
+       3:["HAS BROUGHT ABOUT A DRAMATIC CHANGE","BROUGHT ABOUT A DRAMATIC CHANGE","HAS BROUGHT A DRAMATIC CHANGE","HAS BROUGHT ABOUT DRAMATIC CHANGES","HAS BROUGHT ABOUT DRAMATIC CHANGE","HAS BROUGHT DRAMATIC CHANGES"],
+       4:["TO YOUR ADVANTAGE TO APPLY","TO YOUR ADVANTAGE TO TRY APPLYING","IN YOUR ADVANTAGE TO APPLY"],
+       5:["AS BAD AS THEY WERE","AS BAD AS THEY HAD BEEN","AS BAD AS THEY WERE EVEN"],
+       6:["BY FAR THE MOST RELIABLE","THE MOST RELIABLE","EASILY THE MOST RELIABLE"]},
+  focus:{1:"‘there + be + a + noun + in’",2:"‘there + past perfect + an + noun’",3:"phrasal verb with ‘bring’ + adjective + noun",4:"fixed phrase ‘It’s to your … to + verb’",5:"comparison with ‘as … as’",6:"superlative with an intensifier"}
+},
+{ id:5, title:"Part 5 · Multiple choice", unit:"Unit 1", marks:2, type:"mc",
+  instr:"You are going to read an article about rugby. For questions 1–6, choose the answer (A, B, C or D) which you think fits best according to the text.",
+  heading:"Rugby and Roll",
+  text:"Sport plays an integral part in our holistic development. Interestingly, participating in sports assists in training both mind and body. It not only helps in achieving an active lifestyle by keeping us fit and healthy, but also encourages a positive mindset and boosts mindfulness. These days, a lot of students consider pursuing a career in the field of sports; thus, for them, sports become more than just extracurricular activities. It becomes an indispensable part of our education system. Outdoor sports such as cricket, football, hockey, badminton, rugby, volleyball, baseball and so on are quite popular among the masses. Some of us, even those who do not wish to choose sports as a profession, often enjoy being spectators and take a keen interest in following our favourite players and teams.\n\nWhile it is wildly popular in countries like New Zealand, Australia and South Africa, rugby is believed to have originated at Rugby School in Warwickshire, England. It is said that William Webb Ellis picked up the ball and ran with it during a game of football in the 1800s; this paved the way to a new form of football where the ball was carried and tossed. Gradually, it took the shape of a new sport called rugby, which is a game played on a grassy field where two teams strive to move an oval ball across the field and get it over the opponent’s goal line. There are 15 players in each team during a Rugby Union match, while both teams have 13 players each during a Rugby League match.\n\nIn 1870, rugby football gained a governing body known as the Rugby Football Union. A year later, some official laws were formulated for the sport and this led to the rise of Rugby League. Gradually, as the sport started garnering popularity, a new form emerged, which was distinguished as Rugby Union. Though there is only a slight difference between the two, besides the number of players in each team, Rugby Union allows a possibility of only seven substitutions, while Rugby League allows ten.\n\nThe scoring methods, including tries, penalties and drop goals, remain common to both Rugby Union and Rugby League. However, there are differences in the weighting of points for each score. In Rugby Union, a try nets five points, after which the players can attempt a conversion kick worth two points to bring the total to seven points, whereas in Rugby League, each try is worth just four points and the conversion kick can then tack on an extra two points. In Rugby Union, drop goals and penalties are worth three points each, while in Rugby League, a drop goal scores one point, and a penalty returns two points.\n\nThe gameplay of the two forms is also slightly different. A player, after being tackled, must place the ball on the ground between their legs and then roll it back with their foot to a teammate in Rugby League. This is vernacularly known as a ‘chicken scratch’. This is allowed for up to six times per possession of the ball for each team, after which, if they have still failed to score a try, they must kick the ball away in the direction of their opposition.\n\nIn Rugby Union, a player must release the ball after being tackled; however, any player can pick it up as long as they are on their feet and onside – which means they come into play from their own team’s end. If the ball is kicked outside of the field’s boundaries during a Rugby League match or a Rugby Union match, the game is restarted. In Rugby League, the game restarts with a six-player scrum, and in Rugby Union, it restarts with an eight-player scrum.\n\nAnother form of rugby, Rugby Sevens, which originated in Scotland in 1883, is a variation of Rugby Union and has gained great popularity over time. This game is played on a standard Rugby Union field but with seven players in each team, instead of the original 15. In comparison to a Rugby Union game, which lasts 80 minutes, the duration of a Rugby Sevens game is only 15 minutes. Although rugby, in all its forms, is perceived as somewhat rough, women’s rugby also became widely popular in the United States and Canada in the 1980s. Despite the rough nature of the game, the rules remain the same for both men and women.",
+  qs:{1:{q:"What does the writer wish to explain in the first paragraph?",o:["Sport is the only essential education.","Sport is an indispensable component of our education system.","We should choose sport as a profession.","Students should treat sport as just an extracurricular activity."]},
+      2:{q:"What is conveyed in the third paragraph?",o:["Rugby originated in England because of what William Webb Ellis did.","There are 15 players in Rugby Union.","Rugby gradually became popular and then its variations started emerging.","Rugby League allows ten substitutions."]},
+      3:{q:"What is the difference between Rugby Union and Rugby League according to the writer?",o:["the number of players","the points for each score","the gameplay","all of the above"]},
+      4:{q:"What is a ‘chicken scratch’ as explained in the article?",o:["the gameplay during Rugby Union","the strategy followed during Rugby Sevens","the gameplay during Rugby League","the method of kicking a ball during any rugby match"]},
+      5:{q:"According to the writer, what is a game of Rugby Sevens?",o:["a game with 15 players of 80-minute duration","a game with 6 players of 15-minute duration","a game with 13 players of 80-minute duration","none of the above"]},
+      6:{q:"Which of these statements is true with respect to the article?",o:["There are three forms of rugby discussed by the writer.","The writer talks about two forms of rugby.","Women’s rugby is different from men’s rugby.","Rugby Sevens is a variation of Rugby League."]}},
+  key:{1:"B",2:"C",3:"D",4:"C",5:"D",6:"A"},
+  focus:{1:"main idea of a paragraph",2:"purpose of a paragraph (not just one detail)",3:"combining information from several paragraphs",4:"meaning of a term from context",5:"checking every detail against the text",6:"global understanding of the whole article"}
+},
+{ id:6, title:"Part 6 · Cross-text multiple matching", unit:"Unit 7", marks:2, type:"match", letters:["A","B","C","D"],
+  instr:"You are going to read four reviews of a TV documentary about fasting and losing weight. For questions 1–4, choose from the reviews A–D. The reviews may be chosen more than once.",
+  heading:"Four reviews of a documentary on fasting",
+  sections:{A:"I’ve always been sceptical about the idea of fasting – deliberately not eating for health reasons. So, it was with some trepidation that I sat down to watch renowned journalist and medical professional Dr Michael Astley submit himself to a series of experiments to find out the effects on his body. His documentary showed him trying to stick to something called the 5:2 diet, in which he ate as much as he liked for five days each week, with no guilt whatsoever, and then radically reduced his food consumption for the other two. Although I’m not personally affected by weight issues, I was intrigued to know whether or not the fasting had any benefits. Astley’s documentary claimed that not only did he manage to lose around six kilos over the course of a month, but there were other chemical changes in his body which he reckoned could actually slow down the ageing process. I’d never actually seen any of his shows before and it was certainly food for thought, leaving me with an appetite to discover more.",
+   B:"I’ve read a few reviews of Dr Michael Astley’s documentaries, so I decided to watch his latest on the subject of how fasting can supposedly help a person lose weight. Although it’s said Dr Astley’s work is meticulously researched, I couldn’t help thinking that this particular offering was designed more to entertain than inform. Of course, it was amusing to watch him go to town on burgers and ice cream for five days per week and then suffer as he cut down his food intake for two days, but I would have liked to have seen more of the research that backed up his assertions about it all being a worthwhile endeavour. Similarly, his interviews with people who claimed to have been fasting for several years, including a 70-year-old woman who looked as if she were 30 years younger than she really was, didn’t really offer any scientific insight into how food (or the lack of it) can affect the body. If fasting really is beneficial, then this documentary might actually have done some damage to that notion. In all, I can’t say it’s left me particularly interested to know more about fasting.",
+   C:"Being someone who definitely needs to lose weight and has been told to do so in no uncertain terms, I’d heard a lot about Dr Michael Astley’s previous documentaries so thought I’d give it a go. Having watched it, I am still intrigued about whether fasting really can help, but I couldn’t help thinking that the whole documentary was incredibly irresponsible. He showed, in great detail, how eating normally for five days a week, but then fasting for two days can have a profound effect on the body. He actually showed us that he’d lost several kilos after going on this diet for just over a month. However, there was a serious problem with the documentary. Dr Astley is a relatively young, healthy man, with no apparent need to lose weight. Needless to say, he found going on his diet quite easy. It’s one thing for a fit young man to go on a diet, but it’s completely different for someone with underlying conditions to embark on one.",
+   D:"I would like to lose weight and have even tried fasting in the past. However, this was one documentary that was too serious for my liking, which is a shame as usually I’m a huge fan of his programmes. It went into quite a lot of detail and analysis concerning the science of fasting, but what I wanted more of was ‘how’, rather than ‘why’. For example, instead of learning about why fasting is good for you, I wanted tips and advice on how to get through those two days where you can only eat a very low number of calories. How can you avoid giving in to the temptation of reaching out for a snack? What can you do about those voices in your head telling you to eat more? To my mind, these are the more pressing questions to answer, and ones I’d love to explore!"},
+  qhead:"Which reviewer",
+  qs:{1:"felt differently about the subject matter after watching the documentary?",2:"disagrees with reviewer D about the depth of research in the documentary?",3:"believed the documentary could be harmful to people’s health?",4:"had watched other examples of Dr Astley’s work?"},
+  key:{1:"A",2:"B",3:"C",4:"D"},
+  focus:{1:"change of attitude (before vs after)",2:"comparing opinions across two texts",3:"identifying a specific opinion",4:"distinguishing ‘watched’ from ‘read/heard about’"}
+},
+{ id:7, title:"Part 7 · Gapped text", unit:"Unit 8", marks:2, type:"gapped", letters:["A","B","C","D","E","F","G"],
+  instr:"You are going to read an extract from a magazine article. Six paragraphs have been removed from the extract. Choose from the paragraphs A–G the one which fits each gap (1–6). There is one extra paragraph which you do not need to use.",
+  heading:"Wi-fi and the most beautiful woman in the world",
+  text:"Whether it’s for work, communication, entertainment or downloading apps onto our phones, our lives have become increasingly reliant on wireless communication to the extent that it’s difficult – and possibly scary – to imagine not having it.\n\n{1}\n\nHedy Lamarr was – for a long time – most notable for being a Hollywood actress. Born Hedwig Kiesler in Austria, in 1914, she took an early interest in acting despite her parents (a pianist and a bank manager) having no particular involvement in the theatre.\n\n{2}\n\nIt was there that she would live for the rest of her life. Changing her name to Hedy Lamarr in order to appeal more to American audiences, and promoted as the ‘world’s most beautiful woman’, her stunning good looks and natural acting talent made her a star, appearing in some of the biggest films of the 1940s.\n\n{3}\n\nIn what spare time she had, she worked on inventing things. Perhaps surprisingly, this Hollywood icon had an urge to scrutinise problems around her and try to devise scientific solutions. Above all else, she loved tinkering with things and making them work better. Among her many projects were making traffic lights more effective and coming up with designs to make aircraft more aerodynamic.\n\n{4}\n\nHer interest in this arose from learning that torpedoes – which were just beginning to be used by navies – were controlled by radio signals. These radio transmissions could easily be intercepted or jammed, resulting in the torpedoes being stopped or sent on a different course.\n\n{5}\n\nAlthough this ‘secret communication system’ was never to be employed by the military at the time, neither was it ignored. By the 1950s, the US navy was expanding upon Kiesler’s ideas to conduct research into ways of combating enemy submarines. Further military research would lead one day to the development of early wi-fi technology.\n\n{6}\n\nHer film career gradually dwindled, and she lived an increasingly secluded existence until her death in 2000. For most of that time, she was remembered only for being a retired actress. Yet, just a few years before passing away, well into her 70s, she began to receive awards for her scientific work. Now, uniquely among Hollywood movie stars, she has an asteroid and a satellite posthumously named after her and has been inducted into America’s National Inventors Hall of Fame.",
+  paras:{A:"Through the early 1930s, she appeared in several German-language movies and became something of a star by the time she was 18. And by the end of that decade, she had received enough attention from Hollywood producers that she was invited to make a name for herself in the US.",
+   B:"What would really make a difference to the world, however, was Kiesler’s work on a frequency-hopping spread spectrum. She called this a ‘secret communication system’, which she would file a patent for in 1941.",
+   C:"When trying to envision who might have invented this wonder of modern technology, it’s tempting to imagine teams of white-coated scientists hard at work in a lab. Or perhaps a whizz kid in his bedroom somewhere, messing about with a bunch of wires and electrodes. The answer as to who was one of the key figures behind the development of wi-fi might surprise you.",
+   D:"It might seem strange now that modern wi-fi had its origins in times of naval warfare and was devised by a movie legend. Indeed, for a long time, Kiesler never received any kind of recognition for her work.",
+   E:"This largely came about because of her involvement with American businessman and film director Howard Hughes, who also had an interest in aviation. A keen pilot, he dated Kiesler for a time and actively supported her interest in designing new inventions.",
+   F:"None of this, it has to be said, had much appeal for Kiesler, who famously quipped that any girl could look glamorous on screen – all you had to do was stand around and look stupid. What Kiesler did find fascinating, however, was science.",
+   G:"With an acquaintance who was a composer and pianist, Kiesler concocted a device which merged parts from a mechanical self-playing piano and radio technology. Together, they conceived of a form of radio signal that could neither be intercepted nor tampered with."},
+  key:{1:"C",2:"A",3:"F",4:"B",5:"G",6:"D"},
+  focus:{1:"‘this wonder’ refers back to wireless technology",2:"‘there’ needs a place mentioned just before",3:"‘None of this’ refers to fame and good looks",4:"‘this’ = a specific invention, introduced before",5:"the solution to jammed signals",6:"link between the origins of wi-fi and lack of recognition"}
+},
+{ id:8, title:"Part 8 · Multiple matching", unit:"Unit 2", marks:1, type:"match", letters:["A","B","C","D","E"],
+  instr:"You are going to read a magazine article in which five experts give advice about adapting to life in a different country. For questions 1–10, choose from the experts (A–E). The experts may be chosen more than once.",
+  heading:"A new life abroad",
+  intro:"Are you considering a change of country? Or maybe you have already relocated and are adjusting to a new way of life. We’ve asked five experts to tell us how they have gone about adapting to a new life abroad.",
+  sections:{A:"Going to live in another country isn’t always easy. But rather than feeling dispirited, try to embrace the many positive sides of living abroad. When I first moved to New York from London, I already had a deep familiarity with the landmarks and atmosphere, having seen so many movies set in the city. Walking down its avenues and recognising certain buildings or street names felt in a way like I was on a film set, and hearing the New York accent all around me just added to the experience. Of course, there were things that I missed from home, but this feeling soon vanished every time I stepped out and realised I was in one of the world’s greatest cities.",
+   B:"Taking the plunge to live in another country requires preparation. I knew I was going to Barcelona a few months before I eventually got there, and knowing this meant that I had ample time to get to grips with the basics of the local language. I was a complete beginner so I made sure that I was armed with an array of language books. I started listening to podcasts which helped me get used to the sounds of the language. Of course, none of this meant that I could really comprehend or take part in conversations once I arrived. But at least I felt as if I had made a few small steps towards adjusting to my new life.",
+   C:"Culture shock is an experience that most people seem to go through, although how it manifests itself and for how long depends on each individual. Most people start off with what you might call a honeymoon period in which everything feels interesting and fresh. This will disappear after a while only to be replaced by a pronounced feeling that everything is either weird, wrong or downright unpleasant. Luckily, this also changes to be replaced by a form of acceptance of your new reality. For me, the latter phase probably took in excess of a year of living abroad. There are days when I feel completely adjusted and at home, and others when I feel utterly lost and bewildered. This is entirely normal.",
+   D:"A number of people – and perhaps I’m thinking here of British and American people in particular – make little to no effort to adapt to life abroad. There is a lot to be said for taking your culture with you. But if this means living in a social bubble where you avoid interacting with the locals or only frequent shops and restaurants which serve food from ‘back home’, then it does make me wonder what the point is of moving to a different country, apart, perhaps, from being able to experience better weather. While it might be comforting to avoid change, you miss out on a whole world of experiences and opportunities.",
+   E:"Going somewhere abroad on holiday or even on a relatively brief business trip is highly likely to be an entirely different experience to actually going there permanently. This might seem like an obvious point, but seeking the thrill of ‘going abroad’ should never be your main motivation to go somewhere. Managing your expectations is crucial, as is asking yourself some soul-searching questions. What is really motivating you to go elsewhere? Are you, in fact, running away from something? In what ways do you expect your life to change, and can you honestly see that happening? If you don’t seriously consider questions such as these, then your move may end up being more difficult than you ever realised."},
+  qhead:"Which expert makes the following statements?",
+  qs:{1:"I didn’t start living in the new country without becoming familiar with some aspects of its culture.",2:"Keep an optimistic frame of mind when you are in your new country.",3:"Not everyone reacts to living abroad in exactly the same way.",4:"It’s not completely obvious why certain people want to live in a foreign country.",5:"My attitude towards living abroad varies a lot despite not being new here.",6:"Despite planning as well as I could, I still felt like a foreigner when I got to the new country.",7:"You shouldn’t assume that living abroad will be exciting.",8:"It appeared that there were many things that I already had knowledge of.",9:"You should try to understand, as fully as possible, why you want to go abroad.",10:"It’s useful to try to immerse yourself in the other country’s culture – at least to some extent."},
+  key:{1:"B",2:"A",3:"C",4:"D",5:"C",6:"B",7:"E",8:"A",9:"E",10:"D"},
+  focus:{1:"paraphrase of preparation before moving",2:"paraphrase of ‘positive attitude’",3:"individual differences",4:"questioning other people’s motives",5:"changing feelings over time",6:"preparation vs reality",7:"managing expectations",8:"previous familiarity",9:"self-reflection about motives",10:"adapting to local life"}
+}
+];
+</script>
+<script>
+"use strict";
+const KEY='cae_final_ruoe_u1to8_v1', PIN='2026';
+const TOTAL_ITEMS=PARTS.reduce((s,p)=>s+Object.keys(p.key).length,0);
+const MAXRAW=PARTS.reduce((s,p)=>s+Object.keys(p.key).length*p.marks,0);
+let S=load()||fresh();
+function fresh(){return {name:'',started:null,elapsed:0,answers:{},log:[],finished:false,finishedAt:null,cur:1,breaks:[],onBreak:null,reports:0};}
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function now(){return Date.now();}
+function hm(ts){const d=new Date(ts);return d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+function mmss(ms){const s=Math.max(0,Math.floor(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),2200);}
+function ans(p,i){return (S.answers[p]||{})[i];}
+function setAns(p,i,v){if(S.finished)return;S.answers[p]=S.answers[p]||{};S.answers[p][i]=v;save();updProg();}
+
+/* ---------- timing ---------- */
+let tick=null,lastTick=null;
+function startClock(){lastTick=now();clearInterval(tick);tick=setInterval(()=>{const n=now();if(!S.onBreak&&!S.finished&&!document.hidden){S.elapsed+=n-lastTick;}lastTick=n;$('#clock').textContent='⏱ '+mmss(S.elapsed);if(S.onBreak)$('#breakClock').textContent=mmss(n-S.onBreak);if(Math.floor(n/1000)%5===0)save();},1000);}
+
+/* ---------- integrity ---------- */
+let hiddenAt=null,printing=0;
+function logEv(type,detail){if(!S.started||S.finished)return;if(S.onBreak&&type!=='paste')return;S.log.push({t:now(),type,detail:detail||'',part:S.cur});save();}
+document.addEventListener('visibilitychange',()=>{if(!S.started||S.finished||S.onBreak||now()-printing<90000)return;if(document.hidden){hiddenAt=now();}else if(hiddenAt){logEv('left',Math.round((now()-hiddenAt)/1000)+' s away');hiddenAt=null;toast('⚠️ Leaving the app is recorded in your report');}});
+window.addEventListener('pagehide',()=>{if(S.started&&!S.finished&&!S.onBreak){S.log.push({t:now(),type:'left',detail:'page closed/reloaded',part:S.cur});save();}});
+document.addEventListener('paste',e=>{if(!S.started||S.finished)return;logEv('paste','pasted text');toast('⚠️ Copy and paste is recorded in your report');e.preventDefault();});
+document.addEventListener('copy',()=>{logEv('copy','copied text');});
+
+/* ---------- scoring ---------- */
+function norm(s){return String(s||'').toUpperCase().replace(/[’‘`´]/g,"'").replace(/[^A-Z' ]/g,' ').replace(/\s+/g,' ').trim();}
+function expand(s){return norm(s).replace(/\bIT'S\b/g,'IT IS').replace(/\bDON'T\b/g,'DO NOT').replace(/\bTHEY'D\b/g,'THEY HAD');}
+function itemScore(p,i){
+ const a=ans(p.id,i);if(a==null||a==='')return 0;
+ const k=p.key[i];
+ if(p.type==='open'||p.type==='wf')return k.includes(norm(a))?p.marks:0;
+ if(p.type==='kwt'){const A=expand(a);if(k.some(x=>expand(x)===A))return 2;
+   // partial: contains key word and ≥60% of a model answer's words in order
+   const w=p.items[i].w;if(!A.split(' ').includes(w))return 0;
+   let best=0;k.forEach(x=>{const m=expand(x).split(' ');const aw=A.split(' ');let j=0,c=0;aw.forEach(t=>{const f=m.indexOf(t,j);if(f>=0){c++;j=f+1;}});best=Math.max(best,c/m.length);});
+   const n=A.split(' ').length;return (best>=0.6&&n>=3&&n<=7)?1:0;}
+ return a===k?p.marks:0;}
+function partScore(p){let s=0,c=0,ans_=0;const wrong=[];Object.keys(p.key).forEach(i=>{const v=itemScore(p,i);s+=v;if(v===p.marks)c++;else wrong.push(+i);const a=ans(p.id,i);if(a!=null&&a!=='')ans_++;});const max=Object.keys(p.key).length*p.marks;return {s,max,c,n:Object.keys(p.key).length,pct:max?s/max:0,wrong,answered:ans_};}
+function bandOf(pct){if(pct>=0.8)return{c:'b-c2',t:'Above C1 – C2 range',es:'por encima del C1 (rango C2)'};if(pct>=0.6)return{c:'b-c1',t:'Within the C1 band',es:'dentro de la banda C1'};if(pct>=0.4)return{c:'b-b2',t:'B2 level',es:'nivel B2'};if(pct>=0.2)return{c:'b-b1',t:'B1 level',es:'nivel B1'};return{c:'b-b1',t:'Below B1',es:'por debajo de B1'};}
+function scale(raw){const pts=[[0,122],[18,142],[33,160],[49,180],[66,200],[78,210]];for(let i=1;i<pts.length;i++){if(raw<=pts[i][0]){const[a,b]=pts[i-1],[c,d]=pts[i];return Math.round(b+(raw-a)*(d-b)/(c-a));}}return 210;}
+function grade(sc){if(sc>=200)return'C1 Advanced – Grade A (C2 level)';if(sc>=193)return'C1 Advanced – Grade B (C1)';if(sc>=180)return'C1 Advanced – Grade C (C1)';if(sc>=160)return'B2 level (Cambridge English Scale 160–179)';return'Below B2';}
+const SKILL={1:['lexical precision: collocations, phrasal verbs and fixed phrases','choosing between words with similar meanings that collocate differently'],
+2:['grammar awareness: articles, pronouns, prepositions and linkers','spotting the grammatical word each gap needs (articles, prepositions, linkers)'],
+3:['word formation: prefixes, suffixes and word class','changing word class correctly and adding negative prefixes/plurals'],
+4:['flexible control of grammar and vocabulary in transformations','rephrasing with the key word while keeping the meaning (3–6 words)'],
+5:['detailed reading for meaning, purpose and inference','reading options carefully against the exact information in the text'],
+6:['comparing opinions across several texts','tracking who agrees or disagrees with whom across texts'],
+7:['understanding text structure and cohesion','using reference words (this, there, none of this) to link paragraphs'],
+8:['scanning for specific information and recognising paraphrase','matching paraphrased statements to the right section quickly']};
+const SKILL_ES={1:'vocabulario preciso (colocaciones y phrasal verbs)',2:'gramática (artículos, preposiciones, pronombres y conectores)',3:'formación de palabras (prefijos y sufijos)',4:'transformaciones gramaticales y de vocabulario',5:'comprensión lectora detallada',6:'comparación de opiniones entre textos',7:'estructura y coherencia de un texto',8:'búsqueda de información específica y paráfrasis'};
+
+/* ---------- rendering ---------- */
+function updProg(){let n=0;PARTS.forEach(p=>{const r=partScore(p);n+=r.answered;const t=document.querySelector('.tab[data-p="'+p.id+'"]');if(t){t.querySelector('.dot').textContent=r.answered+'/'+r.n;t.classList.toggle('done',r.answered===r.n);}});$('#prog').textContent=n+'/'+TOTAL_ITEMS;}
+function buildTabs(){$('#tabs').innerHTML=PARTS.map(p=>`<button class="tab" data-p="${p.id}">P${p.id}<span class="dot"></span></button>`).join('')+`<button class="tab" data-p="fb">🏆 Feedback</button>`;
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const v=b.dataset.p;if(v==='fb'){if(!S.finished){askFinish();return;}showFeedback();}else go(+v);});}
+function markTabs(){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',String(S.cur)===b.dataset.p));const on=document.querySelector('.tab.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'center',block:'nearest'});}
+function go(n){S.cur=n;save();renderPart(PARTS.find(p=>p.id===n));markTabs();window.scrollTo(0,0);}
+function paras(t){return t.split('\n\n').map(x=>'<p>'+x+'</p>').join('');}
+function dis(){return S.finished?'disabled':'';}
+function renderPart(p){
+ let h=`<div class="card"><span class="badge">${p.unit}</span><h2>${p.title}</h2><div class="instr">${p.instr}</div></div><div class="card">`;
+ if(p.type==='mcc'){
+  h+=`<div class="text"><h3>${p.heading}</h3>${paras(p.text.replace(/\{(\d)\}/g,(m,i)=>{const v=ans(p.id,i)||'';return `<span class="gapnum">${i}</span><select class="gsel ${v?'filled':''}" data-i="${i}" ${dis()} aria-label="Gap ${i}"><option value="">…</option>${p.options[i].map((o,k)=>{const L='ABCD'[k];return `<option value="${L}" ${v===L?'selected':''}>${L}  ${o}</option>`}).join('')}</select>`;}))}</div>`;
+ } else if(p.type==='open'||p.type==='wf'){
+  h+=`<div class="text"><h3>${p.heading}</h3>${paras(p.text.replace(/\{(\d)\}/g,(m,i)=>{const v=ans(p.id,i)||'';return `<span class="gapnum">${i}</span><input class="gin ${v?'filled':''}" data-i="${i}" value="${esc(v)}" ${dis()} autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Gap ${i}">${p.stems?`<span class="stem">${p.stems[i]}</span>`:''}`;}))}</div>`;
+ } else if(p.type==='kwt'){
+  const ex=p.example;
+  h+=`<div class="kwt" style="background:#f7f5ff"><b>Example (0)</b><div>${ex.s}</div><div class="kw">${ex.w}</div><div>${ex.b} <b style="color:#3b2a8f">${ex.a}</b> ${ex.e}</div></div>`;
+  Object.entries(p.items).forEach(([i,it])=>{const v=ans(p.id,i)||'';h+=`<div class="kwt"><b><span class="gapnum">${i}</span></b> ${it.s}<div class="kw">${it.w}</div><div>${it.b} <b>……</b> ${it.e}</div><input class="kin ${v?'filled':''}" data-i="${i}" value="${esc(v)}" ${dis()} autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Your answer (3–6 words)"><div class="wc" data-wc="${i}"></div></div>`;});
+ } else if(p.type==='mc'){
+  h+=`<details open><summary style="font-weight:800;cursor:pointer">📖 Text: ${p.heading}</summary><div class="text" style="margin-top:8px">${paras(p.text)}</div></details></div><div class="card"><h3>Questions</h3>`;
+  Object.entries(p.qs).forEach(([i,q])=>{const v=ans(p.id,i);h+=`<div class="q"><div class="qt"><span class="gapnum">${i}</span> ${q.q}</div>${q.o.map((o,k)=>{const L='ABCD'[k];return `<label class="opt ${v===L?'sel':''}"><input type="radio" name="q${i}" data-i="${i}" value="${L}" ${v===L?'checked':''} ${dis()}><span><b>${L}</b> ${o}</span></label>`}).join('')}</div>`;});
+ } else if(p.type==='match'){
+  h+=`<h3 style="text-align:center;color:#3b2a8f">${p.heading}</h3>${p.intro?`<p><i>${p.intro}</i></p>`:''}`;
+  h+=Object.entries(p.sections).map(([L,t])=>`<div class="sec"><b class="L">${L}</b>${t}</div>`).join('');
+  h+=`</div><div class="card"><h3>${p.qhead}</h3>`;
+  Object.entries(p.qs).forEach(([i,q])=>{const v=ans(p.id,i);h+=`<div class="q"><div class="qt"><span class="gapnum">${i}</span> ${q}</div><div class="letters">${p.letters.map(L=>`<button class="lb ${v===L?'sel':''}" data-i="${i}" data-v="${L}" ${dis()}>${L}</button>`).join('')}</div></div>`;});
+ } else if(p.type==='gapped'){
+  h+=`<div class="text"><h3>${p.heading}</h3>${p.text.split('\n\n').map(x=>{const m=x.match(/^\{(\d)\}$/);if(!m)return '<p>'+x+'</p>';const i=m[1],v=ans(p.id,i)||'';return `<div class="gapbox"><span class="gapnum">${i}</span> <select class="gsel ${v?'filled':''}" data-i="${i}" ${dis()} aria-label="Gap ${i}"><option value="">Choose a paragraph…</option>${p.letters.map(L=>`<option value="${L}" ${v===L?'selected':''}>Paragraph ${L}</option>`).join('')}</select><div style="font-size:14px;margin-top:6px;text-align:left">${v?esc(p.paras[v]):''}</div></div>`;}).join('')}</div></div><div class="card"><h3>Paragraphs A–G</h3>`;
+  h+=Object.entries(p.paras).map(([L,t])=>{const used=Object.values(S.answers[p.id]||{}).includes(L);return `<div class="sec" style="${used?'opacity:.55':''}"><b class="L">${L}</b>${t}${used?' <i>(used)</i>':''}</div>`}).join('');
+ }
+ h+=`</div><div class="nav">${p.id>1?`<button class="btn sec2" id="prevB">← Part ${p.id-1}</button>`:'<span></span>'}${p.id<8?`<button class="btn" id="nextB">Part ${p.id+1} →</button>`:`<button class="btn hot" id="nextB">🏁 Finish</button>`}</div>`;
+ if(S.finished)h=`<div class="alert" style="background:#eafaf2;border-color:var(--ok);color:#0b6b45">✅ Test finished – answers are locked. Go to 🏆 Feedback.</div>`+h;
+ $('#main').innerHTML=h;
+ // events
+ document.querySelectorAll('#main select.gsel').forEach(e=>e.onchange=()=>{setAns(p.id,e.dataset.i,e.value);e.classList.toggle('filled',!!e.value);if(p.type==='gapped'){const y=scrollY;renderPart(p);window.scrollTo(0,y);}});
+ document.querySelectorAll('#main input.gin, #main input.kin').forEach(e=>{e.oninput=()=>{setAns(p.id,e.dataset.i,e.value.toUpperCase());e.classList.toggle('filled',!!e.value.trim());wc(e);};wc(e);});
+ document.querySelectorAll('#main input[type=radio]').forEach(e=>e.onchange=()=>{setAns(p.id,e.dataset.i,e.value);document.querySelectorAll(`input[name=q${e.dataset.i}]`).forEach(r=>r.closest('.opt').classList.toggle('sel',r.checked));});
+ document.querySelectorAll('#main .lb').forEach(b=>b.onclick=()=>{const i=b.dataset.i;const cur=ans(p.id,i);const v=cur===b.dataset.v?'':b.dataset.v;setAns(p.id,i,v);b.parentNode.querySelectorAll('.lb').forEach(x=>x.classList.toggle('sel',x.dataset.v===v));});
+ const pb=$('#prevB');if(pb)pb.onclick=()=>go(p.id-1);
+ $('#nextB').onclick=()=>{if(p.id<8)go(p.id+1);else if(S.finished)showFeedback();else askFinish();};
+}
+function wc(e){if(!e.classList.contains('kin'))return;const d=document.querySelector(`[data-wc="${e.dataset.i}"]`);const n=e.value.trim()?e.value.trim().split(/\s+/).length:0;const p=PARTS[3];const w=p.items[e.dataset.i].w;const hasW=norm(e.value).split(' ').includes(w);d.textContent=n?`${n} word${n>1?'s':''}${n<3||n>6?' – use 3 to 6 words':''}${!hasW?' – include '+w:''}`:'';d.className='wc'+((n&&(n<3||n>6||!hasW))?' bad':'');}
+
+/* ---------- start ---------- */
+function renderStart(){
+ $('#top').classList.add('hidden');
+ $('#main').innerHTML=`<div class="card" style="text-align:center;background:linear-gradient(160deg,#5b3df5,#ff6b4a);color:#fff;border:0">
+  <div style="font-size:46px">🎓</div><h1>End-of-year Challenge</h1><div style="font-weight:700;font-size:18px">C1 Advanced · Reading and Use of English</div><div style="opacity:.9">Ready for C1 Advanced · Units 1–8</div></div>
+ <div class="card"><h2>Before you start</h2>
+  <ul class="tight"><li><b>8 parts, 56 questions</b> – exactly like the real exam (90 minutes recommended).</li><li>Your answers are <b>saved automatically</b>. Move freely between parts with the tabs.</li><li>Need a pause? Use <b>☕ Break</b> – while on a break, leaving the app is not recorded.</li><li>Leaving the app or copying/pasting during the test <b>is recorded</b> in your report.</li><li>When you finish, you get <b>feedback for every part</b> and your estimated level. Then press <b>📄 Report</b> to save the PDF and send it to your teacher.</li></ul>
+  <label class="f" for="nm">Full name</label><input class="tin" id="nm" placeholder="Name and surname" autocomplete="name" value="${esc(S.name)}">
+  <div style="height:14px"></div><button class="btn hot big" id="goB">Start the challenge →</button></div>
+  <div style="text-align:center;margin-top:-4px"><button class="btn sec2" id="teachStart">🔒 Teacher</button></div>`;
+ $('#goB').onclick=()=>{const n=$('#nm').value.trim();if(n.split(/\s+/).length<2){toast('Please write your name and surname');$('#nm').focus();return;}S.name=n;S.started=now();save();enterTest();};
+ $('#teachStart').onclick=teacher;
+}
+function enterTest(){$('#top').classList.remove('hidden');$('#who').textContent=S.name;buildTabs();updProg();startClock();if(S.onBreak)$('#breakScreen').classList.remove('hidden');if(S.cur==='fb'&&S.finished)showFeedback();else go(typeof S.cur==='number'?S.cur:1);setFinishedUI();}
+function setFinishedUI(){$('#breakBtn').classList.toggle('hidden',S.finished);$('#finBtn').textContent=S.finished?'🏆 Feedback':'🏁 Finish';}
+
+/* ---------- break ---------- */
+$('#breakBtn').onclick=()=>{if(S.finished)return;S.onBreak=now();save();$('#breakScreen').classList.remove('hidden');};
+$('#resumeBtn').onclick=()=>{if(S.onBreak){S.breaks.push({from:S.onBreak,to:now()});}S.onBreak=null;hiddenAt=null;save();$('#breakScreen').classList.add('hidden');lastTick=now();};
+
+/* ---------- modal ---------- */
+function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.remove('hidden');}
+function closeModal(){$('#modal').classList.add('hidden');}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+
+function askFinish(){
+ const n=PARTS.reduce((s,p)=>s+partScore(p).answered,0);
+ const miss=PARTS.filter(p=>{const r=partScore(p);return r.answered<r.n;}).map(p=>'P'+p.id+' ('+(partScore(p).n-partScore(p).answered)+' blank)');
+ modal(`<h2>Finish the test?</h2><p>You have answered <b>${n} of ${TOTAL_ITEMS}</b> questions.</p>${miss.length?`<p class="neg">Still blank: ${miss.join(', ')}</p>`:''}<p>After finishing, your answers will be <b>locked</b> and you will see your feedback.</p><div class="nav"><button class="btn sec2" id="mNo">Keep working</button><button class="btn hot" id="mYes">Yes, finish</button></div>`);
+ $('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{S.finished=true;S.finishedAt=now();if(S.onBreak){S.breaks.push({from:S.onBreak,to:now()});S.onBreak=null;}save();closeModal();setFinishedUI();showFeedback();};
+}
+$('#finBtn').onclick=()=>{if(S.finished)showFeedback();else askFinish();};
+
+/* ---------- feedback ---------- */
+function results(){const parts=PARTS.map(p=>({p,r:partScore(p)}));const raw=parts.reduce((s,x)=>s+x.r.s,0);return {parts,raw,sc:scale(raw)};}
+function partFeedback(p,r){
+ const pos=[],neg=[];
+ const b=bandOf(r.pct);
+ if(r.pct>=0.8)pos.push('Excellent control of '+SKILL[p.id][0]+'.');else if(r.pct>=0.6)pos.push('Good control of '+SKILL[p.id][0]+'.');else if(r.c>0)pos.push(`You got ${r.c} of ${r.n} fully right – a base to build on.`);
+ const right=Object.keys(p.key).filter(i=>!r.wrong.includes(+i));if(right.length&&r.pct<1)pos.push('Correct: '+right.slice(0,4).map(i=>p.focus[i]).join('; ')+(right.length>4?'…':'')+'.');
+ if(r.pct===1)pos.push('Perfect score in this part! 🌟');
+ if(r.wrong.length){const blank=r.wrong.filter(i=>{const a=ans(p.id,i);return a==null||a==='';});const wr=r.wrong.filter(i=>!blank.includes(i));
+  if(wr.length)neg.push('Review: '+wr.map(i=>`Q${i} – ${p.focus[i]}`).join('; ')+'.');
+  if(blank.length)neg.push(`Left blank: Q${blank.join(', Q')}. In the exam, never leave a gap empty – an educated guess can score.`);
+  if(r.pct<0.6)neg.push('Work on '+SKILL[p.id][1]+'.');}
+ if(p.id===4){const half=Object.keys(p.key).filter(i=>itemScore(p,i)===1);if(half.length)neg.push(`Q${half.join(', Q')}: 1 of 2 marks – close, but part of the structure is not quite right.`);}
+ return {pos,neg,b};
+}
+function showFeedback(){
+ S.cur='fb';save();markTabs();window.scrollTo(0,0);
+ const R=results();const ob=bandOf(R.raw/MAXRAW);
+ let h=`<div class="card" style="text-align:center"><h1>🏆 Your feedback, ${esc(S.name.split(' ')[0])}</h1><div class="big-score">${R.raw}<span style="font-size:20px;color:var(--muted)"> / ${MAXRAW}</span></div><div style="margin:8px 0"><span class="band ${ob.c}">${ob.t}</span></div><div>Estimated Cambridge English Scale: <b>${R.sc}</b><br><small>${grade(R.sc)}</small></div><div style="font-size:13px;color:var(--muted);margin-top:6px">Time on task: ${mmss(S.elapsed)} · C1 pass mark ≈ 49/78 (180)</div>
+ <button class="btn hot big" style="margin-top:14px" id="pdfB">📄 Save / print my report (PDF)</button></div>`;
+ R.parts.forEach(({p,r})=>{const f=partFeedback(p,r);const col=r.pct>=0.8?'#12a36b':r.pct>=0.6?'#2f86d6':r.pct>=0.4?'#f5a524':'#e0344b';
+  h+=`<div class="card fbpart"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${p.title}</b><span><b>${r.s}/${r.max}</b> <span class="band ${f.b.c}">${f.b.t}</span></span></div><div class="pbar"><i style="width:${Math.round(r.pct*100)}%;background:${col}"></i></div>${f.pos.map(x=>`<div><span class="pos">✔</span> ${x}</div>`).join('')}${f.neg.map(x=>`<div><span class="neg">✘</span> ${x}</div>`).join('')}</div>`;});
+ h+=`<div class="card"><h3>📌 Comentario para la familia</h3><p>${esc(parentText(R))}</p></div>`;
+ $('#main').innerHTML=h;$('#pdfB').onclick=printReport;
+}
+function parentText(R){
+ const first=S.name.split(' ')[0];const strong=R.parts.filter(x=>x.r.pct>=0.6).map(x=>SKILL_ES[x.p.id]);const weak=R.parts.filter(x=>x.r.pct<0.6).map(x=>SKILL_ES[x.p.id]);const b=bandOf(R.raw/MAXRAW);
+ let t=`${first} realizó el desafío final de Reading and Use of English (C1 Advanced, unidades 1 a 8) y obtuvo ${R.raw} de ${MAXRAW} puntos, lo que equivale aproximadamente a ${R.sc} en la escala Cambridge (${b.es}). `;
+ t+=strong.length?`Sus fortalezas están en ${list(strong)}. `:'Todavía no alcanzó la banda C1 en ninguna parte, pero el desafío muestra con claridad en qué enfocarse. ';
+ t+=weak.length?`Le conviene seguir practicando ${list(weak)}. `:'Mostró un desempeño sólido en todas las partes. ';
+ t+=R.sc>=180?'¡Felicitaciones! Está en condiciones de rendir el examen C1 Advanced con buenas posibilidades.':R.sc>=160?'Está cerca del nivel C1: con práctica constante durante las vacaciones puede alcanzarlo.':'Recomendamos práctica regular de lectura y vocabulario en inglés para afianzar el nivel.';
+ return t;}
+function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];}
+
+/* ---------- report ---------- */
+function printReport(){
+ S.reports=(S.reports||0)+1;if(!S.finished)S.log.push({t:now(),type:'report',detail:'report opened before finishing',part:S.cur});save();
+ const R=results();const ob=bandOf(R.raw/MAXRAW);
+ const leaves=S.log.filter(x=>x.type==='left'),pastes=S.log.filter(x=>x.type==='paste'||x.type==='copy');
+ let h=`<h1>C1 Advanced · Reading and Use of English – End-of-year Challenge (Units 1–8)</h1>
+ <div class="pp"><b>Student:</b> ${esc(S.name)} &nbsp; <b>Date:</b> ${new Date().toLocaleDateString('en-GB')} &nbsp; <b>Started:</b> ${S.started?hm(S.started):'-'} &nbsp; <b>Finished:</b> ${S.finishedAt?hm(S.finishedAt):'<span class="red">NOT FINISHED (report printed during the test)</span>'} &nbsp; <b>Time on task:</b> ${mmss(S.elapsed)} &nbsp; <b>Breaks:</b> ${S.breaks.length}${S.breaks.length?' ('+S.breaks.map(b=>hm(b.from)+'–'+hm(b.to)).join(', ')+')':''}</div>
+ <div class="pp"><b>Total: ${R.raw}/${MAXRAW}</b> · Estimated Cambridge English Scale: <b>${R.sc}</b> · ${grade(R.sc)} · ${ob.t}</div>
+ <div class="pp"><b>Integrity log</b><br>${leaves.length?`<span class="red">⚠ Left the app ${leaves.length} time(s): ${leaves.map(x=>hm(x.t)+' (Part '+x.part+', '+x.detail+')').join('; ')}</span>`:'✔ Did not leave the app during the test.'}<br>${pastes.length?`<span class="red">⚠ Copy/paste detected ${pastes.length} time(s): ${pastes.map(x=>hm(x.t)+' '+x.type+' (Part '+x.part+')').join('; ')}</span>`:'✔ No copy and paste detected.'}${S.log.filter(x=>x.type==='report').length?`<br><span class="red">⚠ Report opened before finishing ${S.log.filter(x=>x.type==='report').length} time(s).</span>`:''}</div>
+ <table><tr><th>Part</th><th>Score</th><th>Level</th><th>Items (✓ correct · ½ partial · ✗ wrong · – blank)</th></tr>`;
+ R.parts.forEach(({p,r})=>{const b=bandOf(r.pct);h+=`<tr><td>${p.title} <small>(${p.unit})</small></td><td>${r.s}/${r.max}</td><td>${b.t}</td><td>${Object.keys(p.key).map(i=>{const a=ans(p.id,i);const v=itemScore(p,i);return i+':'+(a?(v===p.marks?'✓':v>0?'½':'✗'):'–')+(a&&(p.type==='open'||p.type==='wf'||p.type==='kwt')?' <i>'+esc(a)+'</i>':(a?' '+a:''));}).join(' · ')}</td></tr>`;});
+ h+=`</table>`;
+ R.parts.forEach(({p,r})=>{const f=partFeedback(p,r);h+=`<div class="pp"><b>${p.title}</b> – ${r.s}/${r.max} – ${f.b.t}<br>${f.pos.map(x=>'✔ '+esc(x)).join('<br>')}${f.pos.length&&f.neg.length?'<br>':''}${f.neg.map(x=>'✘ '+esc(x)).join('<br>')}</div>`;});
+ h+=`<div class="pp"><b>Comentario para la familia</b><br>${esc(parentText(R))}</div><p style="font-size:10px;color:#666">Scale scores are estimates based on the raw score (C1 Advanced Reading and Use of English: 78 marks; ≈49 = 180). Teacher: Mr Richard Candia.</p>`;
+ $('#printArea').innerHTML=h;printing=now();hiddenAt=null;
+ setTimeout(()=>{try{window.print();}catch(e){toast('Open this page in Chrome or Safari to save the PDF');}},150);
+}
+$('#repBtn').onclick=()=>{if(!S.finished){modal(`<h2>Report</h2><p>You haven’t finished yet. The report will show your <b>current</b> score and will say that the test was not finished.</p><p>Tip: press <b>🏁 Finish</b> first to get your full feedback.</p><div class="nav"><button class="btn sec2" id="mNo">Back</button><button class="btn" id="mYes">Print anyway</button></div>`);$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{closeModal();printReport();};}else printReport();};
+
+/* ---------- teacher ---------- */
+function teacher(){modal(`<h2>🔒 Teacher</h2><input class="tin" id="pin" type="password" inputmode="numeric" placeholder="PIN"><div class="nav" style="margin-top:12px"><button class="btn sec2" id="mNo">Close</button><button class="btn" id="mYes">Enter</button></div>`);$('#mNo').onclick=closeModal;$('#mYes').onclick=()=>{if($('#pin').value!==PIN){toast('Wrong PIN');return;}teacherPanel();};}
+function teacherPanel(){let k=PARTS.map(p=>`<div><b>P${p.id}</b> (${p.unit}): ${Object.entries(p.key).map(([i,v])=>i+' '+(Array.isArray(v)?v.join(' / '):v)).join(' · ')}</div>`).join('');
+ modal(`<h2>Teacher panel</h2><button class="btn hot big" id="rst">🔄 New student (reset this device)</button><div style="height:10px"></div><button class="btn sec2 big" id="tpr">📄 Print this student’s report</button><details style="margin-top:12px"><summary><b>Answer key</b></summary><div style="font-size:13px;margin-top:6px">${k}</div></details><div class="nav" style="margin-top:12px"><span></span><button class="btn sec2" id="mNo">Close</button></div>`);
+ $('#mNo').onclick=closeModal;$('#tpr').onclick=()=>{closeModal();printReport();};$('#rst').onclick=()=>{if(confirmReset()){S=fresh();save();closeModal();clearInterval(tick);$('#breakScreen').classList.add('hidden');renderStart();toast('Ready for a new student');}};}
+function confirmReset(){return true;}
+$('#teachBtn').onclick=teacher;
+
+/* ---------- boot ---------- */
+if(S.started)enterTest();else renderStart();
+</script>
+</body>
+</html>
