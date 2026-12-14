@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3b8f">
+<title>Headway Pre-intermediate · Stop and check 1A</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top"><div class="brand"><img src="" alt="Anglo"><div><h1>Stop and check 1A · Units 1–4</h1><small>Headway Pre-intermediate · 5th edition</small></div></div></header>
+
+<div class="wrap" id="start">
+  <div class="card">
+    <h2 style="margin:4px 0">Welcome! 👋</h2>
+    <p style="margin:6px 0;color:var(--muted)">Tenses, questions, quantity, articles and vocabulary</p>
+    <input type="text" id="nameIn" placeholder="Write your full name" autocomplete="off" autocorrect="off" spellcheck="false">
+    <ul class="rules">
+      <li>There are <b>12 exercises</b> (100 points).</li>
+      <li>Your answers are saved on this phone automatically.</li>
+      <li>Stay on this page: leaving the app or copying and pasting is <b>recorded in your report</b>.</li>
+      <li>When you finish, tap <b>Finish &amp; download report</b> and send the PDF to your teacher.</li>
+    </ul>
+    <button class="btn blue" id="startBtn" style="width:100%">Start the test</button>
+  </div>
+</div>
+
+<div class="wrap" id="test" style="display:none">
+  <div class="sticky">
+    <div class="prog"><span id="who"></span><div class="bar"><i id="barI"></i></div><span id="cnt">0/0</span><span class="timer" id="tm">00:00</span></div>
+    <div class="navchips" id="nav"></div>
+  </div>
+  <div id="secs"></div>
+  <div class="card done-card" id="doneCard" style="display:none">
+    <h2 style="margin:0">Test finished ✅</h2>
+    <div class="score" id="scoreTxt"></div>
+    <p id="doneMsg" style="color:var(--muted);margin:4px 0 14px">Your PDF report has been created. Send it to your teacher on Teams.</p>
+    <button class="btn blue" id="againBtn" style="width:100%">Download the report again</button>
+    <p id="openWrap" style="margin:12px 0 0;display:none"><a id="openLink" href="#" target="_blank" rel="noopener" style="font-weight:700;color:var(--navy)">Open the PDF report</a></p>
+  </div>
+  <div class="foot">Headway © Oxford University Press · Interactive version for class use<br><button id="teacherBtn">Teacher</button></div>
+</div>
+
+<div class="fab" id="fab" style="display:none"><button class="btn" id="finishBtn">Finish &amp; download report</button></div>
+
+<div class="modal" id="mConfirm"><div class="card">
+  <h3>Finish the test?</h3>
+  <p id="mConfirmTxt" style="margin:0"></p>
+  <div class="row"><button class="btn ghost" id="mNo">Keep working</button><button class="btn" id="mYes">Yes, finish</button></div>
+</div></div>
+<div class="modal" id="mTeacher"><div class="card">
+  <h3>Teacher</h3>
+  <input type="text" id="pin" placeholder="PIN" inputmode="numeric" autocomplete="off" style="width:100%">
+  <div class="row"><button class="btn ghost" id="tClose">Close</button><button class="btn blue" id="tReset">Reset for a new student</button></div>
+  <p class="hint" id="tMsg"></p>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>if(!window.jspdf){document.write('<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"><\/script>');}</script>
+<script src="logo.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
