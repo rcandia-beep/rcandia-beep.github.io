@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speaking Wheel – Headway Pre-Intermediate Units 9–12</title>
+<style>
+:root{--accent:#2f6bff;--accent2:#38bdf8;--glow:#1e3a8a;--bg:#0f1226;--card:#1b1f3b;--text:#f5f6ff;--muted:#b9bce0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(circle at top,var(--glow) 0%,var(--bg) 62%);color:var(--text);min-height:100vh;padding:14px 16px 28px;text-align:center}
+.logo{display:inline-block;background:#fff;border-radius:14px;padding:4px 10px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.logo img{height:40px;display:block}
+.pick{display:flex;flex-direction:column;gap:14px;max-width:340px;margin:24px auto}
+.pick a{display:block;padding:18px;border-radius:16px;color:#fff;font-weight:800;font-size:20px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.badge{display:inline-block;margin-top:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;letter-spacing:1px;padding:6px 18px;border-radius:999px;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+h1{margin:8px 0 2px;font-size:24px}
+.sub{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.4}
+.units{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 8px}
+.units span{font-size:12px;padding:3px 9px;border-radius:999px;background:#ffffff14;color:var(--muted)}
+.stats{font-size:15px;color:var(--muted);margin-bottom:8px}
+.stats b{color:#fff;font-size:20px}
+.wheelwrap{position:relative;width:min(88vw,430px);margin:0 auto}
+canvas{width:100%;height:auto;display:block;border-radius:50%;box-shadow:0 0 0 6px #fff2,0 10px 40px rgba(0,0,0,.5)}
+.pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid #fff;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));z-index:2}
+#spin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;border-radius:50%;border:5px solid #fff;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:900;font-size:clamp(14px,4.5vw,20px);cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+#spin:disabled{opacity:.7;cursor:default}
+.controls{margin:16px 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button.ghost{background:transparent;border:2px solid #fff5;color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(5,6,20,.84);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10;overflow-y:auto}
+.hidden{display:none!important}
+.card{background:var(--card);border-radius:20px;padding:20px 18px;max-width:560px;width:100%;border-top:8px solid var(--accent);box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:left;margin:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.qnum,.unit{display:inline-block;color:#fff;font-weight:800;padding:4px 12px;border-radius:999px;font-size:13px}
+.qnum{background:var(--accent)}
+.unit{background:#ffffff22}
+#qtext{font-size:clamp(19px,5vw,24px);line-height:1.4;margin:14px 0 10px;font-weight:600}
+.tip{background:#ffffff10;border-left:4px solid var(--accent2);border-radius:10px;padding:9px 12px;font-size:15px;line-height:1.45;margin:0 0 10px}
+.tip b{color:#fff}
+.tip .lbl{display:block;font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--accent2);margin-bottom:2px}
+.timer{display:flex;align-items:center;gap:12px;margin:8px 0}
+#time{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent2);min-width:70px}
+.timer button,#close{border:none;border-radius:12px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer}
+.timer button{background:#ffffff1f;color:#fff}
+#close{width:100%;margin-top:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:17px;padding:13px}
+.hint{color:var(--muted);font-size:14px;line-height:1.45;margin:10px 0 0}
+.tips h2{margin:0 0 8px;font-size:20px}
+.tips h3{margin:14px 0 4px;font-size:15px;color:var(--accent2)}
+.tips ul{margin:0;padding-left:18px;color:var(--text);font-size:14px;line-height:1.55}
+.done{font-size:20px;font-weight:700;margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="data:image/webp;base64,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" alt="Anglo"></div><br>
+  <div class="badge" id="badge">STUDENT A</div>
+  <h1>Speaking Wheel</h1>
+  <p class="sub">Headway Pre-Intermediate · Units 9–12<br>Spin the wheel, read the question to your partner, listen and ask a follow-up question.</p>
+  <div class="units"><span>9 What a story!</span><span>10 All-time greats</span><span>11 People with a passion</span><span>12 You never know…</span></div>
+</header>
+<div id="chooser" class="pick hidden"><p class="sub">Which student are you?</p><a href="?s=A" style="background:linear-gradient(135deg,#2f6bff,#38bdf8)">I'm Student A</a><a href="?s=B" style="background:linear-gradient(135deg,#ff5a5f,#ffa94d)">I'm Student B</a></div>
+<div id="game">
+<div class="stats"><b id="left">15</b> questions left</div>
+<div class="wheelwrap">
+  <div class="pointer"></div>
+  <canvas id="wheel" width="700" height="700"></canvas>
+  <button id="spin">SPIN</button>
+</div>
+<div id="doneMsg" class="done hidden">All 15 questions done – brilliant work! 🎉</div>
+<div class="controls">
+  <button id="tipsBtn" class="ghost">Useful phrases</button>
+  <button id="reset" class="ghost">Reset wheel</button>
+</div>
+
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="card">
+    <div class="chips"><span class="qnum" id="qnum"></span><span class="unit" id="qunit"></span></div>
+    <p id="qtext"></p>
+    <div class="tip"><span class="lbl">TRY TO USE</span><span id="qtip"></span></div>
+    <div class="timer"><span id="time">1:30</span><button id="timerBtn">Start timer</button></div>
+    <p class="hint"><b>Partner:</b> answer for at least one minute. Give reasons and examples.<br><b>You:</b> ask one follow-up question: <i>Why? What happened next? How did you feel?</i></p>
+    <button id="close">Done – next turn</button>
+  </div>
+</div>
+
+<div id="tipsModal" class="modal hidden">
+  <div class="card tips">
+    <h2>Useful phrases</h2>
+    <h3>Starting your answer</h3>
+    <ul><li>That's a good question!</li><li>Let me think…</li><li>Well, to be honest, …</li></ul>
+    <h3>Telling a story</h3>
+    <ul><li>It happened when I was…</li><li>First, … Then, … After that, … In the end, …</li><li>As soon as… / Suddenly, …</li></ul>
+    <h3>Giving opinions and reasons</h3>
+    <ul><li>I think… / In my opinion, …</li><li>…because… / …so… / That's why…</li><li>I'm not sure, but I might…</li></ul>
+    <h3>Reacting to your partner</h3>
+    <ul><li>Really? What happened next?</li><li>What a story! / How awful! / That's amazing!</li><li>How did you feel? / Why do you think that?</li></ul>
+    <button id="tipsClose" style="width:100%;margin-top:16px;border:none;border-radius:12px;padding:12px;font-weight:700;font-size:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;cursor:pointer">Close</button>
+  </div>
+</div>
+
+<script>
+const SETS = {"A": {"label": "STUDENT A", "accent": "#2f6bff", "accent2": "#38bdf8", "glow": "#1e3a8a", "key": "hwpi_u9_12_A_v1", "qs": [{"unit": "Unit 9", "q": "Tell me about a story your parents or grandparents told you when you were a child. What happened in it?", "tip": "Past Simple + Past Continuous: <i>A man was walking when he saw…</i>"}, {"unit": "Unit 9", "q": "Think of a time you arrived somewhere late and something had already happened (the film had started, the bus had left…). What had happened? How did you feel?", "tip": "Past Perfect: <i>When I arrived, the bus <b>had</b> already <b>left</b>.</i>"}, {"unit": "Unit 9", "q": "When was the last time you felt really nervous or homesick? What happened?", "tip": "Feelings: <i>nervous, homesick, upset, relieved</i>"}, {"unit": "Unit 9", "q": "Describe the best film or book you have seen or read recently. Why did you like it so much?", "tip": "so / such: <i>It was <b>such</b> a good film! The ending was <b>so</b> sad!</i>"}, {"unit": "Unit 10", "q": "Which invention do you think has changed the world the most? When was it invented, and how is it used today?", "tip": "Passives: <i>It <b>was invented</b> in… It <b>is used</b> for…</i>"}, {"unit": "Unit 10", "q": "What products are made or grown in Paraguay? Where are they sold?", "tip": "Present Simple passive: <i>Yerba mate <b>is grown</b> in…</i>"}, {"unit": "Unit 10", "q": "Do you prefer to phone people or to send a text? Why? What is difficult about phoning someone in English?", "tip": "Collocations: <i>make a call, send a text, leave a message</i>"}, {"unit": "Unit 10", "q": "Which sports team do you support? Tell me about it. When was it founded? Has it won many titles?", "tip": "Past passive: <i>The club <b>was founded</b> in…</i>"}, {"unit": "Unit 11", "q": "What hobby or passion have you had for a long time? How long have you been doing it?", "tip": "Present Perfect Continuous: <i>I<b>'ve been playing</b> the guitar for… / since…</i>"}, {"unit": "Unit 11", "q": "What have you been doing lately to improve your English?", "tip": "Present Perfect Continuous: <i>I<b>'ve been watching</b> series in English…</i>"}, {"unit": "Unit 11", "q": "Do you collect anything, or have you ever collected anything? Why do you think people love collecting things?", "tip": "Present Perfect Simple: <i>I<b>'ve collected</b> about 50…</i>"}, {"unit": "Unit 12", "q": "What will you do if you pass your English exam in February?", "tip": "First Conditional: <i>If I <b>pass</b>, I<b>'ll</b>…</i>"}, {"unit": "Unit 12", "q": "If you won a lot of money, what would you do with it?", "tip": "Second Conditional: <i>If I <b>won</b>…, I<b>'d</b>…</i>"}, {"unit": "Unit 12", "q": "Where might you be in five years' time? What might you be doing?", "tip": "might: <i>I <b>might</b> be living in… I'm not sure, but…</i>"}, {"unit": "Unit 12", "q": "If you could live in any country in the world, where would you live and why?", "tip": "Second Conditional: <i>If I <b>could</b>…, I<b>'d</b> live in…</i>"}]}, "B": {"label": "STUDENT B", "accent": "#ff5a5f", "accent2": "#ffa94d", "glow": "#7f1d1d", "key": "hwpi_u9_12_B_v1", "qs": [{"unit": "Unit 9", "q": "Tell me about something funny or embarrassing that happened to you. What were you doing when it happened?", "tip": "Past Simple + Past Continuous: <i>I <b>was walking</b> to school when I <b>fell</b>…</i>"}, {"unit": "Unit 9", "q": "Think of a day when everything went wrong. What had happened before that made it so bad?", "tip": "Past Perfect: <i>I <b>had forgotten</b> my keys, and…</i>"}, {"unit": "Unit 9", "q": "When did you last feel really proud or amazed? Why?", "tip": "Feelings: <i>proud, amazed, delighted, excited</i>"}, {"unit": "Unit 9", "q": "Tell me a traditional story or legend from Paraguay (the Pombero, the Kurupi…). What happens in it?", "tip": "Conjunctions: <i>when, as soon as, so, because, although</i>"}, {"unit": "Unit 10", "q": "Which three inventions could you not live without? Do you know who they were invented by?", "tip": "Passives: <i>The telephone <b>was invented by</b>…</i>"}, {"unit": "Unit 10", "q": "In your opinion, what is the best video game, film or song of all time? When was it made, and why is it still loved?", "tip": "Passives: <i>It <b>was made</b> in… It <b>is</b> still <b>played</b> by…</i>"}, {"unit": "Unit 10", "q": "What are the pros and cons of social media?", "tip": "Linkers: <i>First of all… However… What is more… Finally…</i>"}, {"unit": "Unit 10", "q": "Do you think mobile phones will be replaced by something new one day? What will they be replaced by?", "tip": "Future passive: <i>They <b>will be replaced</b> by…</i>"}, {"unit": "Unit 11", "q": "What are you really passionate about? How long have you been interested in it?", "tip": "Present Perfect: <i>I<b>'ve been</b> interested in… <b>since</b> I was…</i>"}, {"unit": "Unit 11", "q": "What is the most interesting place you have ever been to? When did you go, and what did you do there?", "tip": "Present Perfect vs Past Simple: <i>I<b>'ve been</b> to… I <b>went</b> there in…</i>"}, {"unit": "Unit 11", "q": "Tell me about a big moment in your family's life, like a wedding or a birth. What happened?", "tip": "Life's big moments: <i>get married, have a baby, celebrate</i>"}, {"unit": "Unit 12", "q": "What will you do this weekend if the weather is good? And what will you do if it rains?", "tip": "First Conditional: <i>If it <b>rains</b>, I<b>'ll</b> stay at home and…</i>"}, {"unit": "Unit 12", "q": "If you could meet any famous person, alive or dead, who would you choose and why?", "tip": "Second Conditional: <i>If I <b>could</b> meet…, I<b>'d</b> ask…</i>"}, {"unit": "Unit 12", "q": "If you found a wallet in the street with a lot of money in it, what would you do?", "tip": "Second Conditional: <i>If I <b>found</b>…, I<b>'d</b>…</i>"}, {"unit": "Unit 12", "q": "What is something you might do next year that you have never done before?", "tip": "might: <i>I <b>might</b> travel to… I<b>'ve never</b>…</i>"}]}};
+const who = (new URLSearchParams(location.search).get("s") || "").toUpperCase();
+const SET = SETS[who];
+if (!SET) { document.getElementById("game").classList.add("hidden"); document.getElementById("chooser").classList.remove("hidden"); document.getElementById("badge").classList.add("hidden"); }
+const QUESTIONS = SET ? SET.qs : [];
+const KEY = SET ? SET.key : "none";
+if (SET) { const r = document.documentElement.style; r.setProperty("--accent", SET.accent); r.setProperty("--accent2", SET.accent2); r.setProperty("--glow", SET.glow); document.getElementById("badge").textContent = SET.label; document.title = "Speaking Wheel – " + SET.label; }
+const COLORS = ["#ff5e7e","#ffb547","#3ecf8e","#4aa8ff","#a66bff","#ff7ad9","#22d3ee","#f97316","#84cc16","#6366f1"];
+let remaining = QUESTIONS.map((_, i) => i);
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s)) remaining = s.filter(i => Number.isInteger(i) && i >= 0 && i < QUESTIONS.length); } catch (e) {}
+let rot = 0, spinning = false;
+const cv = document.getElementById("wheel"), ctx = cv.getContext("2d");
+const spinBtn = document.getElementById("spin");
+const R = cv.width / 2;
+
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(remaining)); } catch (e) {} }
+
+function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const n = remaining.length;
+  document.getElementById("left").textContent = n;
+  document.getElementById("doneMsg").classList.toggle("hidden", n !== 0);
+  spinBtn.disabled = n === 0 || spinning;
+  if (n === 0){
+    ctx.fillStyle = "#2a2f5a"; ctx.beginPath(); ctx.arc(R,R,R,0,Math.PI*2); ctx.fill(); return;
+  }
+  const seg = Math.PI*2/n;
+  for (let i=0;i<n;i++){
+    const a0 = rot + i*seg, a1 = a0 + seg;
+    ctx.beginPath(); ctx.moveTo(R,R); ctx.arc(R,R,R-2,a0,a1); ctx.closePath();
+    ctx.fillStyle = n === 1 ? COLORS[remaining[0] % COLORS.length] : COLORS[(n % COLORS.length === 1 && i === n-1) ? 5 : i % COLORS.length];
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.save(); ctx.translate(R,R); ctx.rotate(a0 + seg/2);
+    ctx.fillStyle = "#fff"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    const fs = Math.max(22, Math.min(44, 380/n + 18));
+    ctx.font = "800 " + fs + "px Segoe UI, Roboto, Arial";
+    ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 4;
+    ctx.fillText(String(remaining[i] + 1), R - 24, 0);
+    ctx.restore();
+  }
+  ctx.beginPath(); ctx.arc(R,R,R-2,0,Math.PI*2); ctx.lineWidth = 8; ctx.strokeStyle = "#fff"; ctx.stroke();
+}
+
+function spin(){
+  if (spinning || remaining.length === 0) return;
+  spinning = true; spinBtn.disabled = true;
+  const n = remaining.length, seg = Math.PI*2/n;
+  const k = Math.floor(Math.random()*n);
+  const jitter = (Math.random()-0.5) * seg * 0.6;
+  const target = -Math.PI/2 - (k+0.5)*seg + jitter;
+  const TAU = Math.PI*2;
+  let delta = ((target - rot) % TAU + TAU) % TAU;
+  const start = rot, end = rot + delta + TAU*(5 + Math.floor(Math.random()*2));
+  const dur = 4200, t0 = performance.now();
+  function frame(t){
+    const p = Math.min(1,(t-t0)/dur), e = 1 - Math.pow(1-p,4);
+    rot = start + (end-start)*e; draw();
+    if (p < 1) requestAnimationFrame(frame);
+    else { rot = rot % TAU; setTimeout(() => reveal(k), 350); }
+  }
+  requestAnimationFrame(frame);
+}
+
+function reveal(k){
+  const qi = remaining[k], Q = QUESTIONS[qi];
+  document.getElementById("qnum").textContent = "Question " + (qi+1);
+  document.getElementById("qunit").textContent = Q.unit;
+  document.getElementById("qtext").textContent = Q.q;
+  document.getElementById("qtip").innerHTML = Q.tip;
+  remaining.splice(k,1); save();
+  resetTimer();
+  document.getElementById("modal").classList.remove("hidden");
+}
+
+let timerId = null, secs = 90;
+function fmt(s){ return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+function resetTimer(){ clearInterval(timerId); timerId = null; secs = 90; document.getElementById("time").textContent = fmt(secs); document.getElementById("timerBtn").textContent = "Start timer"; }
+document.getElementById("timerBtn").onclick = () => {
+  if (timerId){ resetTimer(); return; }
+  document.getElementById("timerBtn").textContent = "Stop";
+  timerId = setInterval(() => { secs--; document.getElementById("time").textContent = fmt(Math.max(0,secs)); if (secs <= 0){ clearInterval(timerId); timerId = null; document.getElementById("time").textContent = "Time!"; document.getElementById("timerBtn").textContent = "Restart"; } }, 1000);
+};
+document.getElementById("close").onclick = () => { resetTimer(); document.getElementById("modal").classList.add("hidden"); spinning = false; draw(); };
+spinBtn.onclick = spin;
+document.getElementById("reset").onclick = () => { if (confirm("Reset the wheel and bring back all 15 questions?")) { remaining = QUESTIONS.map((_, i) => i); save(); draw(); } };
+document.getElementById("tipsBtn").onclick = () => document.getElementById("tipsModal").classList.remove("hidden");
+document.getElementById("tipsClose").onclick = () => document.getElementById("tipsModal").classList.add("hidden");
+if (SET) draw();
+</script>
+</body>
+</html>
